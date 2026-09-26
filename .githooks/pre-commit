@@ -1,0 +1,37 @@
+#!/bin/sh
+# Safety net and preview for the PRIVATE clean filter (tools/strip-private.js).
+# Can also be run by hand (`sh .githooks/pre-commit`) to preview a commit without making it.
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+if [ "$(git config filter.private.clean)" = "" ]; then
+    echo "pre-commit: the PRIVATE filter isn't configured in this clone. Run: sh tools/setup.sh" >&2
+    exit 1
+fi
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -z "$staged" ] && exit 0
+
+leaked=""
+withheld=""
+for f in $staged; do
+    [ "$(git check-attr filter -- "$f" | sed 's/.*: filter: //')" = "private" ] || continue
+    # The committed blob must never contain a marker.
+    if git show ":$f" | grep -qw PRIVATE; then
+        leaked="$leaked $f"
+    fi
+    [ -f "$f" ] && grep -qw PRIVATE "$f" && withheld="$withheld $f"
+done
+
+if [ -n "$leaked" ]; then
+    echo "pre-commit: PRIVATE content is staged in:$leaked" >&2
+    echo "Re-stage with \`git add --renormalize$leaked\` and check the filter works." >&2
+    exit 1
+fi
+
+if [ -n "$withheld" ]; then
+    echo "=== Kept out of this commit (local only) ==="
+    # shellcheck disable=SC2086
+    node tools/strip-private.js --list $withheld || exit 1
+    echo "============================================"
+fi
+exit 0

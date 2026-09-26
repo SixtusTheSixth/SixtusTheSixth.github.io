@@ -1,3 +1,4 @@
+
 function snailme() {
 	let snailEmoji = "🐌";
 	document.getElementById("snail").outerHTML 
@@ -22,15 +23,21 @@ function snailme() {
 	window.requestAnimationFrame(step);
 }
 
-document.getElementById("snail").addEventListener('click', snailme);
+// the snail is commented out in index.html, so only wire it up if it's actually on the page
+const snail = document.getElementById("snail");
+if (snail) {
+	snail.addEventListener('click', snailme);
+}
 
 // for clickable dead link
 // some credit to chatGPT for this one lol
 
 const clickable = document.getElementsByClassName('clickable').item(0);
-clickable.addEventListener('click', function() {
-	clickable.classList.toggle('clicked');
-	setTimeout(function() {
+if (clickable) {
+	clickable.addEventListener('click', function() {
 		clickable.classList.toggle('clicked');
-	}, 300);
-})
+		setTimeout(function() {
+			clickable.classList.toggle('clicked');
+		}, 300);
+	})
+}

@@ -1,2 +1,17 @@
 # Local Netlify folder
 .netlify
+node_modules/
+
+# Unpublished drafts
+blog/origami.html
+blog/convex_hull.html
+blog/blog_assets/origami/
+
+# Local barcode tool and its test images
+upca_generate.js
+blog/blog_assets/barcodes/
+
+# Unused assets
+assets/common/paper_bg.jpeg
+assets/index/snail1.jpeg
+assets/index/snail2.png

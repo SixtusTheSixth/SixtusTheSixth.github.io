@@ -13,6 +13,9 @@
         };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- PyScript CSS + setup -->
+    <!-- <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script> -->
     <style>
         body {
             background-image: url('/blog/blog_assets/common/paper_bg2.jpeg');
@@ -95,7 +98,7 @@
             <!-- <p></p> <p></p> spacing -->
             <button class="btn btn-outline-success" id="getWordsButton" style="margin-left: 6%; font-family:Candara, Verdana, sans-serif">
                 Get Words
-            </button>
+            </button> <!-- py-click="get_words" -->
             <p></p> <!-- spacing -->
         </div>
         <div class="row col-6 col-md-4">
@@ -228,7 +231,7 @@
                 const output = document.getElementById('output');
                 output.value = data.results.map(r => r.word).join(', ');
             } else {
-                alert('Error fetching words. Please try again.');
+                alert('Error fetching words. Please ensure that the words are not too obscure, and do not include spaces unless they\'re real Codenames words.');
             }
 
             // Re-enable the button

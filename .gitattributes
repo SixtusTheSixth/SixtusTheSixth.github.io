@@ -1,0 +1,11 @@
+# Strip PRIVATE blocks on commit (see tools/strip-private.js; enable with `sh tools/setup.sh`)
+*.html filter=private
+*.js   filter=private
+*.css  filter=private
+
+# The filter's own tooling mentions the markers, so it must not be filtered
+tools/** -filter
+
+# Shell scripts break with CRLF, which core.autocrlf would otherwise give them on checkout
+*.sh        text eol=lf
+.githooks/* text eol=lf
