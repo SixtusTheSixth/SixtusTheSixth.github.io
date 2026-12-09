@@ -18,6 +18,20 @@
             background-image: url('/blog/blog_assets/common/paper_bg2.jpeg');
         }
 
+        .post-list {
+            list-style-position: outside;
+            padding-left: 2rem;
+            margin-left: 0;
+        }
+
+        .post-list li {
+            margin-bottom: 0.75rem;
+        }
+
+        .post-list li::marker {
+            color: #333;
+        }
+
         .footer {
             position: absolute;
             bottom: 0;
@@ -38,8 +52,11 @@
             text-decoration: none;
             font-family:Candara, Verdana, sans-serif;
         }
-        p {
+        p, li {
             font-family:Candara, Verdana, sans-serif;
+        }
+        img {
+            border-radius: 12px;
         }
     </style>
 </head>
@@ -225,7 +242,7 @@
             <p>
                 I will be curious to see the direction of LLMs in the next two years. In the future:
             </p>
-            <ul>
+            <ul class="post-list">
                 <li>Maybe models will just continue to grow larger and more data-hungry and that will solve the issues with hallucination and logical reasoning.</li>
                 <li>Maybe dedicated AI hardware will proliferate and enable plenty of small, specialized LLMs for many different use cases that can all be run locally 
                     and therefore don’t take personal data to continue training on.</li>

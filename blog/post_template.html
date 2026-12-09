@@ -18,6 +18,21 @@
             background-image: url('/blog/blog_assets/common/paper_bg2.jpeg');
         }
 
+        .post-list {
+            list-style-position: outside;
+            padding-left: 2rem;
+            margin-left: 0;
+        }
+
+        .post-list li {
+            margin-bottom: 0.75rem;
+        }
+
+        .post-list li::marker {
+            font-size: 1.25em;
+            color: #333;
+        }
+
         .footer {
             position: absolute;
             bottom: 0;
@@ -38,8 +53,11 @@
             text-decoration: none;
             font-family:Candara, Verdana, sans-serif;
         }
-        p {
+        p, li {
             font-family:Candara, Verdana, sans-serif;
+        }
+        img {
+            border-radius: 12px;
         }
     </style>
 </head>
