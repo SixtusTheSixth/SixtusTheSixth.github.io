@@ -122,7 +122,7 @@
 мир	world, peace
 тепе́рь	now
 остава́ться	remain
-слу́чай	case
+слу́чай	case, event
 ду́мать	think
 ни	no, neither, nor
 сторона́	side
@@ -156,7 +156,7 @@
 ока́зываться	turn out, end up
 хотя́	although, but
 смотре́ть	watch
-коне́чно	certainly
+коне́чно	certainly, of course
 пробле́ма	problem
 принима́ть	take
 спра́шивать	ask
@@ -179,7 +179,7 @@
 де́ньги	money
 счита́ть	count
 над	above
-земля́	land, ground
+земля́	land, ground, Earth
 сего́дня	today
 ру́сский	Russian
 вообще́	generally, at all

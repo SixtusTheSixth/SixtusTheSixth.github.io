@@ -222,6 +222,40 @@
             white-space: pre;
         }
 
+        .tree-figure {
+            margin: 1rem 0;
+        }
+
+        .tree-scroll {
+            overflow-x: auto;
+        }
+
+        .tree-diagram {
+            display: block;
+            width: 100%;
+            min-width: 480px;
+            max-width: 640px;
+            height: auto;
+            margin: 0 auto;
+            font-family: Candara, Verdana, sans-serif;
+        }
+
+        .tree-grid { stroke: black; stroke-width: 1.5; fill: none; }
+        .tree-mark { font-size: 15px; font-weight: bold; text-anchor: middle; dominant-baseline: central; fill: black; }
+        .tree-last { fill: #8b3a3a; }
+        .tree-win { stroke: red; stroke-width: 2.5; }
+        .tree-edge { stroke: #7a7060; stroke-width: 1.2; }
+        .tree-score { font-size: 12px; text-anchor: middle; fill: black; }
+        .tree-level { font-size: 12px; font-style: italic; dominant-baseline: central; fill: #7a7060; }
+        .tree-more { font-size: 20px; text-anchor: middle; fill: #7a7060; }
+
+        .tree-caption {
+            font-size: 0.9rem;
+            color: #5a5245;
+            line-height: 1.6;
+            margin-top: 0.5rem;
+        }
+
         .code-comment { color: #7a7060; }
         .code-keyword { color: #8b3a3a; font-weight: bold; }
 
@@ -369,11 +403,45 @@
                             out to be more important.)
                         </p>
                         <p>
-                            From non-terminal positions, scores propagate upward by alternating logic: on your turn, you pick
+                            Scores propagate upward from terminal to non-terminal positions by alternating logic: on your turn, you pick
                             the child with the <em>maximum</em> score (you want to win); on the opponent's turn, they pick the
                             child with the <em>minimum</em> score (they want you to lose). The root's score is therefore the
                             outcome of optimal play from both sides.
                         </p>
+                        <figure class="tree-figure">
+                            <div class="tree-scroll">
+                            <svg class="tree-diagram" viewBox="0 0 640 426" role="img" aria-label="Example minimax game tree for a tic-tac-toe position">
+                                <line class="tree-edge" x1="380" y1="96" x2="230" y2="114"/>
+                                <line class="tree-edge" x1="380" y1="96" x2="380" y2="114"/>
+                                <line class="tree-edge" x1="380" y1="96" x2="530" y2="114"/>
+                                <line class="tree-edge" x1="530" y1="206" x2="470" y2="224"/>
+                                <line class="tree-edge" x1="530" y1="206" x2="590" y2="224"/>
+                                <line class="tree-edge" x1="590" y1="316" x2="590" y2="334"/>
+                                <line class="tree-edge" x1="380" y1="206" x2="380" y2="244"/>
+                                <text class="tree-more" x="380" y="264">…</text>
+                                <g transform="translate(350 10)"><path class="tree-grid" d="M20 0V60M40 0V60M0 20H60M0 40H60"/><text class="tree-mark" x="10" y="10">X</text><text class="tree-mark" x="30" y="10">X</text><text class="tree-mark" x="10" y="30">O</text><text class="tree-mark" x="30" y="30">O</text><text class="tree-mark" x="10" y="50">X</text><text class="tree-mark" x="30" y="50">O</text><text class="tree-score" x="30" y="77">max(+10, −5, −10) = +10</text></g>
+                                <g transform="translate(200 120)"><path class="tree-grid" d="M20 0V60M40 0V60M0 20H60M0 40H60"/><text class="tree-mark" x="10" y="10">X</text><text class="tree-mark" x="30" y="10">X</text><text class="tree-mark tree-last" x="50" y="10">X</text><text class="tree-mark" x="10" y="30">O</text><text class="tree-mark" x="30" y="30">O</text><text class="tree-mark" x="10" y="50">X</text><text class="tree-mark" x="30" y="50">O</text><line class="tree-win" x1="3" y1="10" x2="57" y2="10"/><text class="tree-score" x="30" y="77">+10 (X wins)</text></g>
+                                <g transform="translate(350 120)"><path class="tree-grid" d="M20 0V60M40 0V60M0 20H60M0 40H60"/><text class="tree-mark" x="10" y="10">X</text><text class="tree-mark" x="30" y="10">X</text><text class="tree-mark" x="10" y="30">O</text><text class="tree-mark" x="30" y="30">O</text><text class="tree-mark tree-last" x="50" y="30">X</text><text class="tree-mark" x="10" y="50">X</text><text class="tree-mark" x="30" y="50">O</text><text class="tree-score" x="30" y="77">−5</text></g>
+                                <g transform="translate(500 120)"><path class="tree-grid" d="M20 0V60M40 0V60M0 20H60M0 40H60"/><text class="tree-mark" x="10" y="10">X</text><text class="tree-mark" x="30" y="10">X</text><text class="tree-mark" x="10" y="30">O</text><text class="tree-mark" x="30" y="30">O</text><text class="tree-mark" x="10" y="50">X</text><text class="tree-mark" x="30" y="50">O</text><text class="tree-mark tree-last" x="50" y="50">X</text><text class="tree-score" x="30" y="77">min(−10, −5) = −10</text></g>
+                                <g transform="translate(440 230)"><path class="tree-grid" d="M20 0V60M40 0V60M0 20H60M0 40H60"/><text class="tree-mark" x="10" y="10">X</text><text class="tree-mark" x="30" y="10">X</text><text class="tree-mark" x="10" y="30">O</text><text class="tree-mark" x="30" y="30">O</text><text class="tree-mark tree-last" x="50" y="30">O</text><text class="tree-mark" x="10" y="50">X</text><text class="tree-mark" x="30" y="50">O</text><text class="tree-mark" x="50" y="50">X</text><line class="tree-win" x1="3" y1="30" x2="57" y2="30"/><text class="tree-score" x="30" y="77">−10 (O wins)</text></g>
+                                <g transform="translate(560 230)"><path class="tree-grid" d="M20 0V60M40 0V60M0 20H60M0 40H60"/><text class="tree-mark" x="10" y="10">X</text><text class="tree-mark" x="30" y="10">X</text><text class="tree-mark tree-last" x="50" y="10">O</text><text class="tree-mark" x="10" y="30">O</text><text class="tree-mark" x="30" y="30">O</text><text class="tree-mark" x="10" y="50">X</text><text class="tree-mark" x="30" y="50">O</text><text class="tree-mark" x="50" y="50">X</text><text class="tree-score" x="30" y="77">−5</text></g>
+                                <g transform="translate(560 340)"><path class="tree-grid" d="M20 0V60M40 0V60M0 20H60M0 40H60"/><text class="tree-mark" x="10" y="10">X</text><text class="tree-mark" x="30" y="10">X</text><text class="tree-mark" x="50" y="10">O</text><text class="tree-mark" x="10" y="30">O</text><text class="tree-mark" x="30" y="30">O</text><text class="tree-mark tree-last" x="50" y="30">X</text><text class="tree-mark" x="10" y="50">X</text><text class="tree-mark" x="30" y="50">O</text><text class="tree-mark" x="50" y="50">X</text><text class="tree-score" x="30" y="77">−5 (draw)</text></g>
+                                <text class="tree-level" x="0" y="40">X to move: max</text>
+                                <text class="tree-level" x="0" y="150">O to move: min</text>
+                                <text class="tree-level" x="0" y="260">X to move: max</text>
+                                <text class="tree-level" x="0" y="370">game over</text>
+                            </svg>
+                            </div>
+                            <figcaption class="tree-caption">
+                                An example position with X to move. Scores are from X's point of view, and the red mark in
+                                each board is the move just played. Take the right-hand node, after X plays bottom-right: the
+                                game isn't over, and it's O's turn, so O picks the child with the <em>minimum</em> score. O can
+                                win immediately (<code>-10</code>) or block top-right, which leads to a forced draw
+                                (<code>-5</code>), so this node scores min(-10, -5) = <code>-10</code>. The middle branch (…)
+                                works out the same way to <code>-5</code>, so at the top X picks max(+10, -5, -10) = <code>+10</code>:
+                                take the win.
+                            </figcaption>
+                        </figure>
 
         <pre class="code-block"><span class="code-keyword">function</span> minimax(board, is_my_turn):
             <span class="code-keyword">if</span> game_over(board):

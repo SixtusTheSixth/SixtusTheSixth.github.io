@@ -217,8 +217,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const data = await response.json();
             chosenIndex = data.move;
         } catch (err) {
-            alert(`Failed to get computer move: ${err.message}`);
-            return;
+            // FALLBACK: if the API call fails (e.g. the Netlify function or Hugging Face Space is down),
+            // the computer plays a random empty square instead, whatever mode is selected.
+            console.warn(`Failed to get computer move (${err.message}); playing a random move instead`);
+            const emptyIndices = board.map((v, i) => (v === '' ? i : -1)).filter(i => i !== -1);
+            chosenIndex = emptyIndices[Math.floor(Math.random() * emptyIndices.length)];
         }
 
         // Bail if the game was reset / advanced while we were waiting.
