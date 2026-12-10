@@ -368,7 +368,7 @@
     const flashcard      = document.getElementById('flashcard');
 
     // ------ Load vocab from file
-    fetch('/games/russian/russian_frequency_vocab.txt')
+    fetch('/vibecoding/russian-online/russian_frequency_vocab.txt')
         .then(r => {
             if (!r.ok) throw new Error('File not found');
             return r.text();

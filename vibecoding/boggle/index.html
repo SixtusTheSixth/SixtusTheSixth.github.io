@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Big Boggle practice app</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body {
+            background-image: url('/blog/blog_assets/common/paper_bg2.jpeg');
+        }
+
+        .post-list {
+            list-style-position: outside;
+            padding-left: 2.4rem;
+            margin-left: 0;
+        }
+
+        .post-list li {
+            margin-bottom: 0.75rem;
+        }
+
+        .post-list li::marker {
+            font-size: 1.25em;
+            color: #333;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 0;
+            width: 80%;
+            height: 60px;
+            /* Set the fixed height of the footer here */
+            /* background-color: #f5f5f5; */
+        }
+
+        .row {
+            height: 100%;
+            justify-content: left;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        a {
+            text-decoration: none;
+            font-family:Candara, Verdana, sans-serif;
+        }
+        p, li {
+            font-family:Candara, Verdana, sans-serif;
+        }
+
+        .screenshots {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            overflow-x: auto;
+            margin-bottom: 2rem;
+        }
+        .screenshots img {
+            flex: 1;
+            min-width: 200px;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row fs-4 fw-bold" style="margin-top: 2%">
+            <p>Big Boggle practice app</p>
+        </div>
+        <div class="row fs-5">
+            <p>I'm a big fan of Big Boggle (5x5 Word Hunt, if you've seen it on Game Pigeon). I've been playing it with my family since I was very small, using my mom's 
+                old set with wooden dice from the 1970s. There are many existing apps to play and practice it, but I wanted specifically to be able to:
+            </p>
+            <ul class="post-list">
+                <li>
+                    track how many of the possible 6-letter words I've found in a given board (or 5-letter, 7-letter, 8-letter, etc), for practice finding long words.
+                </li>
+                <li>
+                    see the meanings of words I don't know.
+                </li>
+                <li>
+                    not only do solo practice (with or without a time limit, and with nice haptics when you draw words out) but also use it as a normal multiplayer
+                    Boggle board and timer, in case I want to play with friends and don't have one handy.
+                </li>
+                <li>
+                    scan a physical board with the camera and show all the solutions&mdash;words of length 3 or more in the board. Confirm the scan is correct before finding
+                    words.
+                </li>
+            </ul>
+            <p>
+                This app, built with Opus 5.5 in Nov 2026, does all of the above. Claude couldn't find the actual copyrighted Hasbro/Merriam-Webster Scrabble word list from 
+                https://scrabble.merriam.com/ (which we play with at home) but found a pretty close list. It defaults to the old Big Boggle dice but can also generate boards using 
+                the new version of the game, which has an extra die showing letter 
+                combinations on its faces, Qu/In/Th/He/Er/An, although I don't think the board scanning function can handle the additional die. For the board scan, Claude trained its
+                own small character-recognition model that can handle letters facing any direction, Qu, pictures taken from different angles, and slight obstructions to the board edges.
+            </p>
+            <p>
+                <a href="/vibecoding/boggle/boggle-practice-enable-1.1.apk" download>Download for Android here. (2.6 MB)</a> You'll have to allow "Install unknown apps"; I realize a random APK from 
+                the Internet isn't the most trustworthy thing so I may publish this to Google Play at some point.
+            </p>
+            <p>
+                Some screenshots:
+            </p>
+            <div class="screenshots">
+                <img src="/vibecoding/boggle/images/h3.jpg">
+                <img src="/vibecoding/boggle/images/s2.jpg">
+                <img src="/vibecoding/boggle/images/s5.jpg">
+                <img src="/vibecoding/boggle/images/sc5.jpg">
+            </div>
+        </div>
+    </div>
+	<!-- Bootstrap JS import -->
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</body>
+</html>

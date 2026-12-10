@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alzheimer's Explained</title>
+<meta name="claude:search" content="A cinematic, scroll-driven 3D explainer of Alzheimer's disease with an ambient soundtrack, written for general readers. A see-through brain built from a real average-brain surface shows tau and amyloid spreading; the camera dives into neurons, real cryo-EM tau and amyloid-beta filament traces, microtubules, a PET scanner and treatments acting on their targets, with labels on each part, pop-up definitions for every technical term and full notes for each chapter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE documentary: hushed, precise, dark-field microscopy, written for a curious non-specialist
+   IDEA a film you scroll: each beat is a shot, labels point at the subject, the notes are the companion book
+   PICTURE one full-screen 3D stage (bloom, fog, dust) carrying brain > tissue > molecule > atom > scanner > clinic
+   COLOUR near-black violet; Congo red = amyloid, thioflavin green = tau, PET amber = radiation, lilac = tissue
+   TYPE Literata titles, IBM Plex Sans text
+   LAYOUT stage fills the screen; cards float left on laptops, pinned to the bottom on phones */
+:root{color-scheme:dark;--bg:#050409;--card:rgba(12,10,22,.8);--ink:#ede8f5;--mute:#b1aac2;--line:rgba(255,255,255,.1);--amy:#ff5a5f;--tau:#3fe0a8;--pet:#ffb23e;--neu:#b9a8ff;--h:52px}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:var(--h)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .45em}
+p{margin:0 0 .75em}a{color:var(--neu)}b,strong{color:#fff;font-weight:600}
+.amy{color:var(--amy)}.tau{color:var(--tau)}.pet{color:var(--pet)}.neu{color:var(--neu)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#stage{position:fixed;inset:0;z-index:0;background:#050409}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#labs{position:absolute;inset:0;pointer-events:none}
+#labs div{position:absolute;font-size:13px;line-height:1.25;color:#fff;background:rgba(8,6,16,.85);padding:3px 8px;border-radius:7px;border:1px solid rgba(255,255,255,.16);white-space:nowrap;transition:opacity .3s}
+#labs div i{display:block;font-style:normal;color:var(--mute);font-size:12px}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 95% at 60% 45%,transparent 55%,rgba(0,0,0,.6) 100%)}
+.grain{position:absolute;inset:-50%;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+#fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .35s}
+#load{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#050409;transition:opacity .8s}
+#load .in{text-align:center;padding:24px;max-width:520px}
+#load .bar{width:min(320px,70vw);height:3px;background:#1d1830;border-radius:3px;margin:18px auto 10px;overflow:hidden}
+#load .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--neu),var(--tau))}
+#load .t{font-family:Literata,serif;font-size:clamp(34px,6vw,56px)}
+#load .s{color:var(--mute);font-size:14px}
+#begin{margin-top:18px;font-size:17px;padding:10px 22px;visibility:hidden}
+#begin.on{visibility:visible}
+.top{position:fixed;top:0;left:0;right:0;z-index:30;height:var(--h);display:flex;align-items:center;gap:8px;padding:0 max(12px,2vw);background:linear-gradient(rgba(5,4,9,.9),rgba(5,4,9,0))}
+.top .brand{font-family:Literata,serif;font-weight:600;font-size:17px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.top .now{color:var(--mute);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.prog{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--neu),var(--tau),var(--pet));z-index:31;width:0}
+button,.btn{font:500 15px "IBM Plex Sans",sans-serif;color:var(--ink);background:rgba(28,24,46,.9);border:1px solid rgba(255,255,255,.14);border-radius:10px;min-height:44px;padding:8px 13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button:hover{border-color:var(--neu)}button:focus-visible,input:focus-visible,select:focus-visible,.g:focus-visible{outline:2px solid var(--neu);outline-offset:2px}
+button[aria-pressed=true]{background:#2f2758;border-color:var(--neu);color:#fff}
+.icon{width:44px;padding:0;justify-content:center}
+.ovl{position:fixed;inset:0;z-index:45;background:rgba(5,4,9,.94);display:none;overflow:auto;padding:70px max(16px,6vw) 40px}
+.ovl.on{display:block}
+.x{position:fixed;top:12px;right:max(12px,2vw);z-index:46;width:44px;padding:0;justify-content:center;font-size:22px}
+#menu ol{list-style:none;padding:0;margin:0;columns:2 280px;gap:24px}
+#menu li{break-inside:avoid;margin:0 0 6px}
+#menu a{display:block;padding:10px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-family:Literata,serif;font-size:20px}
+#menu a small{display:block;font:14px "IBM Plex Sans",sans-serif;color:var(--mute)}
+#menu a:hover{background:rgba(255,255,255,.06)}
+#notes .box{max-width:760px;margin:0 auto;background:#0e0c19;border:1px solid var(--line);border-radius:16px;padding:24px clamp(18px,3vw,36px);font-size:16px}
+#notes h3{font-size:28px}#notes h4{font-family:Literata,serif;font-size:20px;margin:1.3em 0 .35em}
+main{position:relative;z-index:2;pointer-events:none}
+.ttl{min-height:100svh;display:grid;align-content:center;padding:0 max(16px,5vw);text-shadow:0 2px 18px #000}
+.ttl .k{color:var(--mute);font-size:15px;margin-bottom:8px}
+.ttl h2{font-size:clamp(40px,6.4vw,80px);max-width:13ch;margin:0}
+.ttl p{max-width:36ch;font-size:clamp(17px,1.8vw,20px);color:#e4ddf0;margin-top:14px}
+.beat{min-height:92svh;display:flex;align-items:center;padding:6svh max(16px,3vw)}
+.card{pointer-events:auto;width:min(460px,40vw);background:var(--card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:0 20px 60px rgba(0,0,0,.45);font-size:15.5px}
+.card h3{font-size:22px}
+.card p:last-child{margin-bottom:0}
+.card .k{font-size:13px;color:var(--mute);margin-bottom:4px}
+.card .look{border-left:2px solid var(--neu);padding-left:10px;color:#ddd6ec;font-size:14.5px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.row label{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:10px;flex:1 1 220px}
+.row output{font-variant-numeric:tabular-nums;color:#fff;font-weight:600;min-width:3.5em;white-space:nowrap}
+input[type=range]{flex:1;accent-color:var(--neu);min-height:44px}
+select{font:16px "IBM Plex Sans",sans-serif;background:#1c1830;color:var(--ink);border:1px solid rgba(255,255,255,.14);border-radius:8px;min-height:44px;padding:6px 8px}
+.fig{position:relative;min-height:190px;margin:10px 0;border-radius:10px;background:rgba(0,0,0,.35);border:1px solid var(--line)}
+.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "IBM Plex Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:#0c0a16;stroke-width:4px}
+.note{font-size:13.5px;color:var(--mute)}
+.more{margin-top:12px;color:var(--neu);background:transparent;border-color:rgba(185,168,255,.35)}
+.g{border-bottom:1px dotted rgba(237,232,245,.6);cursor:help}
+#tip{position:fixed;z-index:70;max-width:300px;background:#151227;border:1px solid rgba(185,168,255,.45);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45;color:var(--ink);pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#tip b{display:block;margin-bottom:2px}
+ul,ol{padding-left:1.2em;margin:0 0 .75em}li{margin:.25em 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0 12px}
+th,td{text-align:left;padding:6px 5px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:8px 0}
+.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:currentColor;vertical-align:-1px}
+.end{min-height:60svh}
+@media(max-width:899px){
+ #stage{height:46svh;bottom:auto;border-bottom:1px solid var(--line);z-index:5}
+ body.explore #stage{height:100svh}
+ main{padding-top:46svh}
+ .beat{display:block;min-height:0;padding:3svh 12px 16svh}
+ .card{width:100%;padding:16px 16px;font-size:16px}
+ .card h3{font-size:21px}
+ .ttl{min-height:0;display:block;padding:7svh 16px 8svh;text-shadow:none}
+ .ttl h2{font-size:clamp(32px,9vw,44px)}
+ .ttl p{font-size:17px}
+ #c0 h1{font-size:clamp(40px,12vw,56px)!important}
+ .end{min-height:40svh}
+ .top .now{display:none}
+ .top{background:rgba(5,4,9,.85)}
+}
+@media(max-width:600px){table{font-size:13px}th,td{padding:5px 3px}}
+body.explore main{opacity:0;pointer-events:none!important}
+body.explore main *{pointer-events:none!important}
+</style>
+<div class="prog" id="prog"></div>
+<div id="stage" aria-label="3D view"><canvas id="gl"></canvas><svg id="ov"></svg><div id="labs"></div><div class="vig"></div><div class="grain"></div><div id="fade"></div></div>
+<div id="load"><div class="in"><div class="t">Alzheimer's Explained</div><div class="bar"><i id="lbar"></i></div><div class="s" id="lmsg">Loading the brain surface…</div><button id="begin">Begin, with sound ♪</button><p class="s" style="margin-top:14px">Best on a laptop or desktop. Hover over any dotted term for a definition.</p></div></div>
+<header class="top">
+<a class="brand" href="#c0">Alzheimer's Explained</a>
+<span class="now" id="now"></span>
+<button class="icon" id="snd" aria-pressed="true" aria-label="Sound" title="Sound on/off"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="sndw" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
+<button id="exp" aria-pressed="false" title="Rotate and zoom the 3D scene freely">Explore</button>
+<button id="mbtn" aria-expanded="false">Chapters</button>
+</header>
+<nav id="menu" class="ovl" aria-label="Chapters"><button class="x" id="mx" aria-label="Close chapters">×</button><ol id="mlist"></ol></nav>
+<div id="notes" class="ovl" role="dialog" aria-modal="true" aria-label="Full notes"><button class="x" id="nx" aria-label="Close notes">×</button><div class="box" id="nbox"></div></div>
+<div id="tip" role="tooltip"></div>
+<main id="main">
+
+<!-- ================= START ================= -->
+<section class="ttl" id="c0" data-ch="Start" data-scene="brain" data-mode="intro">
+<div class="k">A film you scroll</div>
+<h1 style="font-size:clamp(44px,7.5vw,92px);max-width:11ch;margin:0">Alzheimer's Explained</h1>
+<p style="max-width:36ch;font-size:clamp(17px,1.9vw,21px);color:#e4ddf0;margin-top:14px">Alzheimer's disease starts when two of the brain's own proteins fold into the wrong shape and spread, over decades. This is how that happens, from the whole brain down to single atoms, how doctors watch it, and how they try to stop it.</p>
+<p class="note" style="text-shadow:none">Scroll to move through the story. Drag the scene to turn it. Dotted words have definitions: hover or tap them.</p>
+</section>
+<div class="beat" data-scene="brain" data-mode="lobes" data-set='{"bview":"lateral"}'><div class="card">
+<div class="k">The organ</div><h3>A real brain, seen through</h3>
+<p>This 3D brain is built from an actual average human brain surface that neuroscientists use as a standard reference. You're looking at the left side, with the front of the head to the left.</p>
+<p>The wrinkled outer layer is the <b>cortex</b>, where most thinking happens. It's divided into four <b>lobes</b>, colored here. Underneath at the back sits the <b>cerebellum</b>, which coordinates movement.</p>
+<div class="key"><span style="color:#8f7cf0">Frontal: planning, movement</span><span style="color:#6ba6e8">Parietal: touch, space</span><span style="color:#d08be8">Temporal: hearing, memory, language</span><span style="color:#5fc3c0">Occipital: vision</span></div>
+</div></div>
+<div class="beat" data-scene="brain" data-mode="both" data-set='{"bview":"lateral"}'><div class="card">
+<div class="k">The two culprits</div><h3>Two proteins gone wrong: <span class="amy">amyloid beta</span> and <span class="tau">tau</span></h3>
+<p>Your body is built and run by <span class="g" data-g="protein">proteins</span>: chains of building blocks that fold into precise shapes to do their jobs. Alzheimer's involves two of them, both made normally in every brain.</p>
+<ul><li><b class="amy">Amyloid beta</b> (written <b>Aβ</b>) is a small protein fragment released by nerve cells. In Alzheimer's it clumps into sticky deposits <i>between</i> cells called <b>plaques</b> (red specks).</li>
+<li><b class="tau">Tau</b> normally helps hold up the internal "rails" of nerve cells. In Alzheimer's it detaches and twists into <b>tangles</b> <i>inside</i> cells (green).</li></ul>
+<p class="note">The colors follow the dyes pathologists use to stain these deposits under the microscope: Congo red for amyloid, thioflavin (which glows green) for tangles.</p>
+</div></div>
+
+<!-- ================= CH1 ================= -->
+<section class="ttl" id="c1" data-ch="The timeline" data-scene="brain" data-mode="arc" data-set='{"year":-22,"bview":"lateral"}'>
+<div class="k">Chapter 1</div><h2>Twenty silent years</h2><p>The damage begins long before anyone notices a memory problem.</p></section>
+<div class="beat" data-scene="brain" data-mode="arc" data-set='{"year":-12,"bview":"lateral"}'><div class="card">
+<div class="k">Drag through time</div><h3>Amyloid first, then tau, then symptoms</h3>
+<p>The slider counts years before (−) and after (+) memory problems start. The chart shows four measurements doctors can take, each rising from normal (bottom) to fully abnormal (top). The brain shows plaques and tangles at that moment.</p>
+<div class="row"><label for="yr">Years from first symptoms <input id="yr" type="range" min="-25" max="10" step="1" value="-12"><output id="yro">−12</output></label></div>
+<div class="fig" style="min-height:170px"><svg id="arcsvg" role="img" aria-label="Biomarker curves over time"></svg></div>
+<p id="arctext"></p>
+<button class="more" data-notes="n-c1">Read the full notes</button>
+</div></div>
+<div class="beat" data-scene="brain" data-mode="arc" data-set='{"year":2,"bview":"lateral"}'><div class="card">
+<div class="k">Two words you'll see again</div><h3>MCI and dementia</h3>
+<p><b>Mild cognitive impairment (MCI)</b> means memory or thinking has measurably declined, more than normal aging explains, but the person still manages daily life on their own.</p>
+<p><b>Dementia</b> is the stage where the decline is bad enough to take away independence: help is needed with things like money, travel or medicines.</p>
+<p>Alzheimer's disease is the most common cause of both. The newest drugs are approved only for the early window: MCI or mild dementia.</p>
+</div></div>
+<template id="n-c1">
+<h3>The timeline, in detail</h3>
+<h4>What the curves measure</h4>
+<p>Researchers sum up a person's biology with three letters, called the <b>A/T/N</b> system:</p>
+<ul><li><b class="amy">A</b> for amyloid: measured with an amyloid <span class="g" data-g="pet">PET</span> scan, in spinal fluid, or now with a blood test for a protein fragment called p-tau217.</li>
+<li><b class="tau">T</b> for tau: a tau PET scan, or tau fragments in spinal fluid or blood.</li>
+<li><b>N</b> for neurodegeneration (nerve-cell loss): brain shrinkage on MRI, reduced energy use on an FDG-PET scan, or a nerve-damage protein in the blood called neurofilament light.</li></ul>
+<p>A typical course runs A−T−N− → A+T−N− → A+T+N− → A+T+N+. The curves are a simplified version of a widely used model (Jack et al.); the timing varies a lot from person to person.</p>
+<h4>Does someone with amyloid but no symptoms "have Alzheimer's"?</h4>
+<p>Experts disagree. In 2024 the Alzheimer's Association redefined the disease by its biology: an abnormal amyloid test means you have Alzheimer's, even with no symptoms (stage 1). The International Working Group prefers to call such people "at risk" until symptoms appear, because many people with amyloid never develop dementia in their lifetime.</p>
+<p>Example: a 70-year-old with a positive amyloid scan and a negative tau scan has a substantially raised risk, but decline is usually slow and years away. A negative tau scan doesn't mean zero tau: the very first tangles are too small for PET to see. People like this are exactly who current prevention trials (AHEAD 3-45, TRAILBLAZER-ALZ 3) are testing treatments in.</p>
+</template>
+
+<!-- ================= CH2 ================= -->
+<section class="ttl" id="c2" data-ch="The brain" data-scene="brain" data-mode="lobes" data-set='{"bview":"medial"}'>
+<div class="k">Chapter 2 · scale: 15 cm</div><h2>Plaques scatter. Tangles follow a road.</h2><p>Where each protein builds up, and why the order matters for symptoms.</p></section>
+<div class="beat" data-scene="brain" data-mode="lobes" data-set='{"bview":"medial"}'><div class="card">
+<div class="k">The inside face</div><h3>Looking at the brain from the middle</h3>
+<p>We've hidden the right half and turned to face the left half's inner side, the surface that normally presses against the other half. The front of the head is now on the right.</p>
+<p>Deep inside the temporal lobe sits the <b>hippocampus</b> (the curved tube), which is essential for forming new memories. Along the inner surface runs the <b>cingulate</b>, part of the brain's emotion-and-memory ("limbic") system.</p>
+</div></div>
+<div class="beat" data-scene="brain" data-mode="mtl" data-set='{"bview":"ventral"}'><div class="card">
+<div class="k">Seen from below</div><h3>The memory gateway</h3>
+<p>Now we're looking up at the underside of the brain. The green patch is the <span class="g" data-g="entorhinal"><b>entorhinal cortex</b></span>, on the inner underside of the temporal lobe. It's the main doorway for information flowing into the hippocampus.</p>
+<p>This small patch is where tau tangles almost always appear first, which is one reason memory for recent events is the first thing Alzheimer's takes.</p>
+</div></div>
+<div class="beat" data-scene="brain" data-mode="braak" data-set='{"braak":2,"bview":"ventral"}'><div class="card">
+<div class="k">Braak stages I–II</div><h3>Tangles start in the memory gateway</h3>
+<p>In 1991 the pathologists Heiko and Eva Braak showed that tangles spread in a predictable order, now called the <b>Braak stages</b> (I to VI).</p>
+<p>In stages I–II, tangles sit in the entorhinal cortex and then the hippocampus. People usually notice nothing. Some tangles here are common in anyone over 70.</p>
+</div></div>
+<div class="beat" data-scene="brain" data-mode="braak" data-set='{"braak":4,"bview":"lateral"}'><div class="card">
+<div class="k">Braak stages III–IV</div><h3>Spreading through the temporal lobe</h3>
+<p>Tangles move outward to the lower temporal lobe and the limbic areas (the amygdala and cingulate, involved in emotion and memory).</p>
+<p>Memory lapses become noticeable. Many people at these stages have mild cognitive impairment (MCI).</p>
+</div></div>
+<div class="beat" data-scene="brain" data-mode="braak" data-set='{"braak":6,"bview":"lateral"}'><div class="card">
+<div class="k">Braak stages V–VI</div><h3>Most of the cortex, with a few areas last</h3>
+<p>In stage V, tangles cover the large "association" regions that combine information to support language, planning and finding your way. This is dementia.</p>
+<p>Last of all, in stage VI, they reach the strips that handle raw movement and sensation, such as the motor strip and the primary visual area at the back (orange labels). That's why people with Alzheimer's can usually see, hear and walk normally until late in the disease.</p>
+</div></div>
+<div class="beat" data-scene="brain" data-mode="cortex" data-set='{"bview":"lateral"}'><div class="card">
+<div class="k">Why that order?</div><h3>The cortex has a hierarchy</h3>
+<p>The neurologist Marsel Mesulam sorted the cortex into four kinds, from simplest to most integrative. They're mapped onto this brain:</p>
+<div class="key" style="display:grid;gap:6px"><span style="color:#ffb23e"><b>Primary</b>: first stop for senses, last for movement (motor strip, vision at the back)</span><span style="color:#5fa8e8"><b>Unimodal association</b>: makes sense of one sense, such as recognizing shapes</span><span style="color:#8f7cf0"><b>Heteromodal association</b>: combines senses for language, planning, attention</span><span style="color:#e06cb0"><b>Paralimbic</b>: links memory and emotion (around the inner and lower edges)</span></div>
+<p>Tau climbs this hierarchy in reverse: it starts in the paralimbic memory areas and reaches primary cortex last.</p>
+</div></div>
+<div class="beat" data-scene="brain" data-mode="amyloid" data-set='{"amyF":0.45,"bview":"medial"}'><div class="card">
+<div class="k">Amyloid has a different map</div><h3>Plaques start in the brain's busiest hubs</h3>
+<p>Back to the inner face. Plaques don't follow tau's road. They appear first, and broadly, in a set of hub regions called the <span class="g" data-g="dmn">default mode network</span>, such as the <b>precuneus</b> and <b>posterior cingulate</b>. These are among the most active, most connected parts of the brain.</p>
+<p>Only later do plaques reach the memory areas, and the primary strips last. Use the slider to add amyloid.</p>
+<div class="row"><label for="amyF">Amyloid load <input id="amyF" type="range" min="0" max="1" step="0.01" value="0.45"><output id="amyFo">45%</output></label></div>
+</div></div>
+<div class="beat" data-scene="brain" data-mode="braak" data-set='{"bview":"lateral"}'><div class="card">
+<div class="k">Your turn</div><h3>Spread the tangles yourself</h3>
+<div class="row"><label for="braak">Braak stage <input id="braak" type="range" min="0" max="6" step="0.1" value="3"><output id="braako">III</output></label></div>
+<div class="row"><button data-bv="lateral">Side</button><button data-bv="medial">Inner face</button><button data-bv="ventral">Below</button><button data-bv="top">Top</button></div>
+<p class="note">Tangle location predicts symptoms much better than plaque location. Plaques appear decades early and are found in many older people with normal memory.</p>
+<button class="more" data-notes="n-c2">Read the full notes</button>
+</div></div>
+<template id="n-c2">
+<h3>The brain, in detail</h3>
+<h4>About this 3D brain</h4>
+<p>The cortex is the "Conte69" surface (Van Essen and colleagues, 2012): an average of many human brains, in the standard coordinate system researchers call <span class="g" data-g="mni">MNI space</span>. It's distributed with BrainSpace, an open-source neuroscience toolbox. The colors come from maps that ship with it: Mesulam's four cortex classes, an outline of the temporal lobe, and a map of brain-network organization. The tangle and plaque patterns are drawn from those maps plus anatomical coordinates, so they're faithful in pattern but not a scan of one person. The hippocampus, amygdala, cerebellum and brainstem are modeled shapes placed at their standard coordinates.</p>
+<h4>Amyloid's own stages</h4>
+<p>Plaques also have stages, called <b>Thal phases</b>: (1) cortex, (2) the memory areas including entorhinal cortex and hippocampus, (3) deep structures such as the striatum and thalamus, (4) the brainstem, (5) the cerebellum.</p>
+<h4>PART: tangles without plaques</h4>
+<p><b>Primary age-related tauopathy (PART)</b> is common in older people: tangles limited to the memory gateway and hippocampus, with few or no plaques. It usually causes only mild memory changes. Without amyloid, tau rarely spreads further, a clue we'll return to in Chapter 7.</p>
+<h4>Why the hierarchy matters</h4>
+<p>Regions that are heavily interconnected and constantly active seem most vulnerable. One idea is that tau spreads along connections from cell to cell (Chapter 6), so the regions most strongly wired to the memory gateway are reached first.</p>
+</template>
+
+<!-- ================= CH3 ================= -->
+<section class="ttl" id="c3" data-ch="Cells" data-scene="cell" data-mode="base">
+<div class="k">Chapter 3 · scale: a tenth of a millimeter</div><h2>Inside the tissue</h2><p>Zooming into a speck of cortex: nerve cells, their support cells, and a tiny blood vessel.</p></section>
+<div class="beat" data-scene="cell" data-mode="base"><div class="card">
+<div class="k">The cast</div><h3>A cut-out of brain tissue</h3>
+<p>This is a simplified slice a few cells wide. In real tissue these parts are packed tightly together.</p>
+<ul><li>A <b class="neu">nerve cell (neuron)</b>, with its cell body, branches, and a long output cable.</li>
+<li>A <b class="amy">plaque</b>, the amyloid clump between cells.</li>
+<li>Two kinds of support cell, <b>microglia</b> and <b>astrocytes</b>.</li>
+<li>Along the bottom, a <b>capillary</b>: the brain's tiniest blood vessel, with red blood cells inside. It isn't attached to the neuron; it runs through the same tissue, as capillaries pass within a few cells of every neuron.</li></ul>
+</div></div>
+<div class="beat" data-scene="cell" data-mode="neuron"><div class="card">
+<div class="k">The neuron</div><h3>Rails inside the cable</h3>
+<p>The long cable is the <b>axon</b>; it carries signals to other cells. Running inside it are <b>microtubules</b>, hollow tracks built from a protein called tubulin (the pale lines).</p>
+<p>The white dots are <b>cargo</b>: small packages called vesicles, carried along the tracks by motor proteins. Without working tracks, the far end of the axon starves.</p>
+<p class="look"><b class="tau">Tau</b> is the green coating on the tracks. In healthy cells it binds along microtubules and keeps them stable. In Alzheimer's it lets go and collects in the cell body as a tangle, the green bundle shown there.</p>
+</div></div>
+<div class="beat" data-scene="cell" data-mode="synapse"><div class="card">
+<div class="k">The connection</div><h3>Where amyloid beta is released</h3>
+<p>The axon ends in a swelling that nearly touches the next neuron's branch (purple, right). This junction is a <b>synapse</b>, where chemical messengers cross the gap to pass the signal on.</p>
+<p>Neurons release <b class="amy">amyloid beta</b> (red dots) here, more of it when they are active. It drifts into the fluid-filled spaces between cells. This dense neighborhood of cables and synapses is called the <b>neuropil</b>, and it's where plaques form.</p>
+</div></div>
+<div class="beat" data-scene="cell" data-mode="plaque"><div class="card">
+<div class="k">The plaque and its guards</div><h3>Microglia wrap around plaques</h3>
+<p>A plaque is a dense core of amyloid with threads (fibrils) radiating out. Nerve branches passing nearby swell and get damaged (purple blobs), and nearby synapses are lost.</p>
+<p><b>Microglia</b> (orange) are the brain's resident immune cells. They wrap their arms around plaques and try to swallow the amyloid. A gene called <span class="g" data-g="trem2">TREM2</span>, which helps microglia sense and respond to plaques, is one of the strongest Alzheimer's risk genes.</p>
+</div></div>
+<div class="beat" data-scene="cell" data-mode="vessel"><div class="card">
+<div class="k">The drain</div><h3>Vessels, astrocytes, and amyloid in vessel walls</h3>
+<p><b>Astrocytes</b> (blue, star-shaped) support neurons and wrap tiny "feet" around blood vessels. They make most of the brain's <span class="g" data-g="apoe">APOE</span>, a fat-carrying protein we'll meet again as the biggest genetic risk factor.</p>
+<p>Fluid between cells drains out along vessel walls (blue dots), carrying amyloid with it. Amyloid can get stuck in the walls themselves (the red rings). That's called <span class="g" data-g="caa">cerebral amyloid angiopathy (CAA)</span>, and it matters for the side effects of treatment (Chapter 12).</p>
+<div class="row"><button id="sleep" aria-pressed="false">Deep sleep: watch drainage speed up</button></div>
+<button class="more" data-notes="n-c3">Read the full notes</button>
+</div></div>
+<template id="n-c3">
+<h3>Tissue, in detail</h3>
+<h4>How the brain clears amyloid beta</h4>
+<ul><li><b>Enzymes</b> (proteins that speed up chemical reactions) chew it up: neprilysin and insulin-degrading enzyme.</li>
+<li><b>Support cells</b> swallow it: microglia and astrocytes.</li>
+<li><b>Transport out</b>: a receptor called <span class="g" data-g="lrp1">LRP1</span> ferries it across the blood–brain barrier into the blood.</li>
+<li><b>Drainage</b> with fluid along vessels (sometimes called the glymphatic route), which is strongest during deep sleep.</li></ul>
+<p>Studies that tagged newly made amyloid beta found it's cleared about 30% more slowly in people with late-onset Alzheimer's. Contributors include aging, the APOE4 gene variant, weaker microglia (for example, TREM2 variants), vessel disease and poor sleep.</p>
+<h4>What "brain inflammation" means</h4>
+<p>It isn't swelling. It means support cells switch into an <b>activated</b> state: microglia and astrocytes change shape, multiply, and release signaling proteins (cytokines) and immune "tags" (complement). Sensors on microglia, including TREM2, detect clumped proteins and debris.</p>
+<p>Early on, that helps by clearing debris. When it goes on for years it hurts: complement tags label healthy synapses, and microglia prune them away. Neurons with tangles release tau and debris that keep microglia activated.</p>
+<h4>About this scene</h4>
+<p>Shapes and sizes are simplified and not to scale. Real neurons have thousands of synapses, and a capillary is about the width of one red blood cell.</p>
+</template>
+
+<!-- ================= CH4 ================= -->
+<section class="ttl" id="c4" data-ch="Amyloid beta" data-scene="amyloid" data-mode="app" data-set='{"cut":"reset","agg":0}'>
+<div class="k">Chapter 4 · scale: 10 nanometers</div><h2>Where amyloid beta comes from</h2><p>Amyloid beta is a small piece cut out of a larger protein. Which cut happens decides everything.</p></section>
+<div class="beat" data-scene="amyloid" data-mode="app" data-set='{"cut":"reset","agg":0}'><div class="card">
+<div class="k">The parent protein</div><h3>APP sits in the cell's outer skin</h3>
+<p>Every neuron is wrapped in a <b>membrane</b>, a double layer of fat molecules (the blue sheet; each ball is the head of one fat molecule). Many proteins sit in it, poking out on both sides.</p>
+<p>One of them is <b>APP</b>, short for <i>amyloid precursor protein</i>: "precursor" because amyloid beta is cut from it. APP helps synapses form and nerve cells grow. Most of it sits outside the cell (lilac blobs); a single strand crosses the membrane; a short tail sits inside.</p>
+<p class="look">The red beads are the 42 building blocks that make up <b class="amy">amyloid beta</b>. Notice they straddle the membrane: about two-thirds outside, one-third buried in the fat layer.</p>
+</div></div>
+<div class="beat" data-scene="amyloid" data-mode="app" data-set='{"cut":"reset","agg":0}'><div class="card">
+<div class="k">The scissors</div><h3>Three enzymes can cut APP</h3>
+<p>An <span class="g" data-g="enzyme">enzyme</span> is a protein that carries out a chemical job, here cutting another protein. Enzymes that cut APP are called <b>secretases</b> (the "-ase" ending marks an enzyme), labeled α, β and γ for the three places they cut.</p>
+<p>Proteins usually get short code names from their discoverers. You'll see these:</p>
+<ul><li><b>ADAM10</b>, the main α-secretase.</li>
+<li><b>BACE1</b> ("beta-site APP-cleaving enzyme 1"), the β-secretase.</li>
+<li><b>Presenilin</b>, the cutting part of γ-secretase, which works inside the membrane.</li></ul>
+<p>APP gets cut one of two ways. The next three steps show each.</p>
+</div></div>
+<div class="beat" data-scene="amyloid" data-mode="app" data-set='{"cut":"alpha","agg":0}'><div class="card">
+<div class="k">Route 1: the harmless route</div><h3>α-secretase cuts through the middle of amyloid beta</h3>
+<p>Most APP is cut by α-secretase (green scissors). It snips between the 16th and 17th red beads, right through the amyloid-beta segment, so amyloid beta can never be made from that molecule.</p>
+<p>The big outer piece floats away and seems to help neurons survive. This is the cell's everyday, healthy route.</p>
+</div></div>
+<div class="beat" data-scene="amyloid" data-mode="app" data-set='{"cut":"beta","agg":0}'><div class="card">
+<div class="k">Route 2, step 1</div><h3>β-secretase cuts just before amyloid beta</h3>
+<p>Sometimes β-secretase (BACE1, the yellow scissors) gets there first. It cuts just before the first red bead, so the outer domains float away but the whole amyloid-beta segment stays attached in the membrane, along with the tail.</p>
+<p>That leftover stub is now ready for the final cut.</p>
+</div></div>
+<div class="beat" data-scene="amyloid" data-mode="app" data-set='{"cut":"gamma","agg":0}'><div class="card">
+<div class="k">Route 2, step 2</div><h3>γ-secretase releases amyloid beta</h3>
+<p>γ-secretase (pink) cuts inside the membrane, at the far end of the red segment. Amyloid beta floats free into the fluid outside the cell, and the inside tail drops into the cell.</p>
+<p>The cut position wobbles, so the result is usually 40 building blocks long (<b>Aβ40</b>, about 90%) and sometimes 42 (<b>Aβ42</b>). Aβ42's two extra blocks are oily, which makes it far more prone to clump. Rare inherited mutations in APP or presenilin that cause early Alzheimer's tend to raise the share of Aβ42.</p>
+</div></div>
+<div class="beat" data-scene="amyloid" data-mode="agg" data-set='{"agg":0}'><div class="card">
+<div class="k">Clumping, step 0</div><h3>Single molecules: normal</h3>
+<p>Everyone makes amyloid beta, and single molecules (<b>monomers</b>) drifting in the fluid are normal and cleared within hours. Its normal job isn't certain; it may tune synapse activity or help fight microbes.</p>
+<p>Trouble starts when amyloid beta is made faster than it's cleared and the molecules begin sticking together.</p>
+</div></div>
+<div class="beat" data-scene="amyloid" data-mode="agg" data-set='{"agg":1}'><div class="card">
+<div class="k">Clumping, step 1</div><h3>Oligomers: small, free-floating, and probably the most toxic</h3>
+<p><b>Oligomers</b> are clusters of a few to a few dozen molecules ("oligo" means few). They stay dissolved, so they can drift to synapses.</p>
+<p>There they stick to proteins on the synapse surface, including receptors that respond to the messenger glutamate (NMDA receptors) and a protein called PrP<sup>C</sup>. That lets too much calcium into the cell, which disrupts it.</p>
+<p>It also weakens <span class="g" data-g="ltp">long-term potentiation</span>: the way a synapse strengthens each time it's used, which is how the brain stores memories. Synapses then shrink and disappear.</p>
+</div></div>
+<div class="beat" data-scene="amyloid" data-mode="agg" data-set='{"agg":2}'><div class="card">
+<div class="k">Clumping, step 2</div><h3>Protofibrils: longer strands</h3>
+<p>Oligomers grow into curvy strands of dozens to hundreds of molecules, still small enough to stay dissolved.</p>
+<p>These became a drug target. <b>Lecanemab</b>, an antibody drug approved in 2023, was designed to grab protofibrils (more in Chapter 12). An <span class="g" data-g="antibody">antibody</span> is an immune protein that latches onto one specific target.</p>
+</div></div>
+<div class="beat" data-scene="amyloid" data-mode="fibril"><div class="card">
+<div class="k">Clumping, step 3 · real structure</div><h3>Fibrils: molecules stacked like plates</h3>
+<p>Eventually the molecules lock into long, rigid threads called <b>fibrils</b>. This is a real one, from a person with Alzheimer's, as mapped in 2022 by a technique called cryo-electron microscopy (Chapter 5).</p>
+<p>Each flat layer is one amyloid-beta molecule. Thousands stack on top of each other, 0.475 nanometers apart, and two stacks pair side by side.</p>
+<p class="note">Bead colors show each building block's chemistry: blue positive, red negative, green oily. Data: Protein Data Bank entry 7Q4B (Yang et al., Science 2022).</p>
+</div></div>
+<div class="beat" data-scene="amyloid" data-mode="agg" data-set='{"agg":4}'><div class="card">
+<div class="k">Clumping, step 4</div><h3>Plaques: a dense ball of fibrils</h3>
+<p>Fibrils bundle into a dense core tens of micrometers wide, about the width of a hair, ringed by damaged nerve branches and microglia. This is the plaque Alois Alzheimer saw in 1906.</p>
+<p>Surprisingly, plaques themselves may be fairly inert: a sink that locks amyloid away. Much of the harm seems to come from the free-floating oligomers around them.</p>
+</div></div>
+<div class="beat" data-scene="amyloid" data-mode="drug" data-set='{"cut":"blocked","agg":0}'><div class="card">
+<div class="k">Where drugs act here</div><h3>Blocking the scissors backfired</h3>
+<p>An obvious idea: block β- or γ-secretase so less amyloid beta is made. Drug companies made such blockers (the yellow molecule jamming BACE1). In large trials they did lower amyloid beta, but patients' memory got slightly <b>worse</b>, and the trials were stopped.</p>
+<p>The likely reason: these enzymes cut many other proteins too. γ-secretase cuts <span class="g" data-g="notch">Notch</span>, a signal cells need to renew themselves; BACE1 processes proteins needed for nerve insulation. Drugs to boost the healthy α-route also showed no clear benefit.</p>
+<button class="more" data-notes="n-c4">Read the full notes</button>
+</div></div>
+<template id="n-c4">
+<h3>Amyloid beta, in detail</h3>
+<h4>The genetic evidence that amyloid beta matters</h4>
+<ul><li><b>Inherited Alzheimer's.</b> Mutations in three genes (APP, PSEN1 and PSEN2, which make presenilins) cause Alzheimer's in middle age, passed down from parent to child. They account for under 1% of cases, but every one of them affects how amyloid beta is made.</li>
+<li><b>Down syndrome</b> is caused by an extra copy of chromosome 21. That chromosome carries the APP gene, so people with Down syndrome have three copies and make about 1.5 times as much amyloid beta. Nearly all develop Alzheimer's brain changes by their 40s. In rare people with only part of chromosome 21 tripled, the ones whose extra piece leaves out APP don't. People with an extra copy of just APP do develop Alzheimer's.</li>
+<li><b>The Arctic mutation</b> in APP, found in a Swedish family in 2001, speeds up protofibril formation without raising total amyloid beta. That pointed researchers toward protofibrils and led to lecanemab.</li></ul>
+<h4>Why Aβ42 clumps faster</h4>
+<p>The end of amyloid beta that was buried in the fatty membrane is oily (it avoids water). Aβ42 has two extra oily building blocks (isoleucine and alanine). In water, oily surfaces hide against each other, so Aβ42 molecules stick together and start fibrils much faster.</p>
+<h4>Names you'll see in research</h4>
+<ul><li><b>sAPPα</b>: the large outer piece released by the α-cut ("s" for soluble).</li>
+<li><b>C99, C83</b>: the membrane stubs left after the β- or α-cut (99 or 83 building blocks long).</li>
+<li><b>AICD</b>: the inner tail released by γ-secretase.</li>
+<li><b>p3</b>: the short fragment made when α- and then γ-secretase cut. It doesn't form plaques.</li></ul>
+<h4>About this scene</h4>
+<p>The membrane and APP's outer domains are drawn schematically. The fibril is the real backbone path from PDB 7Q4B (chain A, building blocks 9–42), repeated using the filament's symmetry and stacked 0.475 nm apart with a slight twist.</p>
+</template>
+
+<!-- ================= CH5 ================= -->
+<section class="ttl" id="c5" data-ch="Protein folding" data-scene="fold" data-mode="seq">
+<div class="k">Chapter 5 · scale: 1 nanometer</div><h2>How a protein becomes a clump</h2><p>"Amyloid" isn't one protein. It's a shape that some proteins can fall into: a ladder that can grow forever.</p></section>
+<div class="beat" data-scene="fold" data-mode="seq"><div class="card">
+<div class="k">Level 1: the sequence</div><h3>A protein is a chain of building blocks</h3>
+<p>Proteins are chains of <b>amino acids</b>, 20 kinds of small molecules, each with a one-letter code (V for valine, K for lysine, and so on). Once linked into a chain, each one is called a <b>residue</b>.</p>
+<p>This is the stretch of <b class="tau">tau</b> that ends up in Alzheimer's tangles: residues 306 to 378 of its 441. Colors show chemistry: <span style="color:#6f9aff">blue</span> positively charged, <span class="amy">red</span> negatively charged, <span class="tau">green</span> oily (water-avoiding), grey others.</p>
+<p>The first six letters, <b>VQIVYK</b>, are especially sticky and help start tangles.</p>
+</div></div>
+<div class="beat" data-scene="fold" data-mode="sec"><div class="card">
+<div class="k">Level 2: local shapes</div><h3>Zigzag strands and coils</h3>
+<p>Short stretches of a chain fold into a few standard shapes. The two most common:</p>
+<ul><li>The <b>β-strand</b> (green): the chain stretched into a zigzag. Several strands lying side by side link up through weak attractions called <b>hydrogen bonds</b> (dashes), forming a flat <b>β-sheet</b>.</li>
+<li>The <b>α-helix</b> (purple): the chain wound into a spring.</li></ul>
+<p class="note">The Greek letters come from 1930s X-ray studies of wool: unstretched wool gave the "α" pattern, stretched wool the "β" pattern.</p>
+</div></div>
+<div class="beat" data-scene="fold" data-mode="layer"><div class="card">
+<div class="k">Level 3: the whole molecule · real structure</div><h3>One tau molecule, folded flat</h3>
+<p>Now we're looking straight down a real tau filament from an Alzheimer's brain. The 73 residues fold into a flat, C-like shape made of eight short β-strands.</p>
+<p>Researchers call this particular shape the <b>Alzheimer's fold</b>. Remarkably, tau takes exactly this shape in every Alzheimer's brain examined, and different shapes in other tau diseases.</p>
+<p class="note">Real backbone path from Protein Data Bank entry 5O3L (Fitzpatrick et al., Nature 2017). The fold only exists inside the stack.</p>
+</div></div>
+<div class="beat" data-scene="fold" data-mode="stack"><div class="card">
+<div class="k">Level 4: many molecules · real structure</div><h3>The amyloid ladder</h3>
+<p>Flat layers stack on top of each other like plates, each 0.475 nanometers above the last. Each strand bonds to the same strand in the layers above and below (white lines), forming a sheet that runs along the stack.</p>
+<p>That's the defining feature of <b>amyloid</b>, called <b>cross-β</b>. In a normal protein, β-sheets form <i>within</i> one molecule, so it stops at one molecule's size. In amyloid they form <i>between</i> molecules, so the ladder can keep growing as long as new molecules arrive.</p>
+<div class="row"><label for="layers">Layers <input id="layers" type="range" min="2" max="60" step="1" value="30"><output id="layerso">30</output></label></div>
+</div></div>
+<div class="beat" data-scene="fold" data-mode="phf"><div class="card">
+<div class="k">The full filament</div><h3>Two stacks twisted together</h3>
+<p>In Alzheimer's, two stacks pair back to back and slowly twist around each other. This is the <b>paired helical filament</b>. Bundles of these fill a neuron's cell body to form the tangle.</p>
+<p>When Alzheimer looked through his microscope in 1906, silver stain darkened exactly these bundles.</p>
+</div></div>
+<div class="beat" data-scene="fold" data-mode="fuzzy"><div class="card">
+<div class="k">The rest of the molecule</div><h3>A rigid core in a fuzzy coat</h3>
+<p>Only 73 of tau's 441 residues are locked into the stack. The rest dangle off each layer as floppy tails, constantly moving.</p>
+<p>That's why imaging only shows the core: the tails are in a different position in every molecule, so they blur away.</p>
+</div></div>
+<div class="beat" data-scene="fold" data-mode="compare"><div class="card">
+<div class="k">Same architecture, different proteins</div><h3>Tau and amyloid beta side by side</h3>
+<p>Left: the tau filament. Right: the amyloid-beta filament from Chapter 4. Both are cross-β ladders, but each protein folds into its own shape inside them.</p>
+<p>More than 40 human proteins can form amyloid, in diseases of the heart, nerves, pancreas and more. A few amyloids are even useful, such as one that helps build skin pigment.</p>
+<button class="more" data-notes="n-c5">Read the full notes</button>
+</div></div>
+<template id="n-c5">
+<h3>Protein folding, in detail</h3>
+<h4>How the structures were seen: cryo-electron microscopy</h4>
+<p>Filaments are extracted from brain tissue donated after death and frozen so fast that the water turns to glass rather than ice crystals. An electron microscope takes thousands of very noisy images. Computers then line up and average them into a 3D map, and scientists build a chain of atoms into that map.</p>
+<p>The method needs no crystals, so it works on filaments straight from patients' brains. It was developed through the 1970s–80s (Nobel Prize in Chemistry, 2017) and reached near-atomic detail around 2013 with better cameras.</p>
+<h4>Milestones</h4>
+<ul><li>2017, Fitzpatrick et al.: the first atomic structure of Alzheimer's tau filaments.</li>
+<li>2018: the same fold found across more Alzheimer's brains.</li>
+<li>2021, Shi et al.: each tau disease has its own fold, so diseases can be classified by filament shape.</li>
+<li>2022, Yang et al.: amyloid-beta filaments from brains. "Type I" filaments in common Alzheimer's; "Type II" in inherited Alzheimer's and some other conditions.</li></ul>
+<h4>Why one protein can make different filaments</h4>
+<p>One chain can stack into several different shapes of similar stability, called <b>polymorphs</b>. Which one forms depends on surroundings: other molecules that get trapped inside, chemical tags, and the "seed" it grows from. That's also why filaments grown in a test tube often differ from those in brains.</p>
+<h4>Can AI predict these structures?</h4>
+<p>AlphaFold, the AI system that predicts protein shapes, is excellent for typical proteins, which fold into one stable shape set mostly by their sequence. It struggles with amyloid. It predicts amyloid-beta filaments with only one kind of strand arrangement and misses a known alternative, and for tau it gets the stacking right but not the fold. RibbonFold (Rice University, 2025) adds amyloid-specific physics and does better. Single tau and amyloid-beta molecules have no fixed shape at all, which AlphaFold correctly reports as low confidence.</p>
+<h4>Where the word comes from</h4>
+<p>"Amyloid" means starch-like (Latin <i>amylum</i>). In 1854 Rudolf Virchow saw these deposits stain with iodine like starch. They turned out to be protein, but the name stuck.</p>
+<h4>About this scene</h4>
+<p>Filament backbones are real coordinates: PDB 5O3L chain A (tau 306–378) and 7Q4B chain A (amyloid beta 9–42). Second stacks are generated from the filaments' symmetry; the twist rate is approximate. The sequence string, strand and helix use standard textbook spacings.</p>
+</template>
+
+<!-- ================= CH6 ================= -->
+<section class="ttl" id="c6" data-ch="Tau" data-scene="tau" data-mode="mt" data-set='{"phos":2,"seed":0}'>
+<div class="k">Chapter 6 · scale: 25 nanometers</div><h2>Tau lets go</h2><p>How a protein that holds the cell's rails together becomes the seed of a tangle.</p></section>
+<div class="beat" data-scene="tau" data-mode="mt" data-set='{"phos":2,"seed":0}'><div class="card">
+<div class="k">Back inside the axon</div><h3>One microtubule, to scale</h3>
+<p>We've zoomed into one of the pale lines from Chapter 3. A microtubule is a hollow tube 25 nanometers wide, built from pairs of a protein called <b>tubulin</b> (dark and light beads). The pairs line up into 13 strands, called protofilaments, that wrap around to form the tube.</p>
+<p><b class="tau">Tau</b> (green) lies along a strand's outer ridge. Part of it binds the tube; another part floats outward like a tail, spacing neighboring tubes apart.</p>
+</div></div>
+<div class="beat" data-scene="tau" data-mode="mt" data-set='{"phos":2,"seed":0}'><div class="card">
+<div class="k">The grip</div><h3>Opposite charges hold tau on</h3>
+<p>The part of tau that grips the tube has many positively charged building blocks (lysines). Tubulin has short, strongly negative tails (red dots). Plus attracts minus, so tau sticks.</p>
+<p>The gripping part is made of 3 or 4 similar repeated segments, about 31 building blocks each. Neurons make both a 3-repeat and a 4-repeat version of tau, which will matter when we compare diseases.</p>
+</div></div>
+<div class="beat" data-scene="tau" data-mode="mt" data-set='{"phos":7,"seed":0}'><div class="card">
+<div class="k">Phosphorylation</div><h3>Phosphate tags loosen the grip</h3>
+<p>Cells constantly add and remove small chemical tags called <b>phosphates</b> (yellow) to adjust how proteins behave. Each phosphate carries a negative charge, so it cancels some of tau's positive charge and loosens its grip.</p>
+<p><span class="g" data-g="kinase">Kinases</span> are enzymes that add phosphates; <span class="g" data-g="phosphatase">phosphatases</span> remove them. In Alzheimer's the balance tips: kinases called <span class="g" data-g="gsk3">GSK-3β</span> and <span class="g" data-g="cdk5">CDK5</span> are overactive, and the phosphatase <span class="g" data-g="pp2a">PP2A</span> is underactive. Healthy tau carries 2–3 phosphates; Alzheimer's tau carries several times more.</p>
+</div></div>
+<div class="beat" data-scene="tau" data-mode="mt" data-set='{"phos":11,"seed":0}'><div class="card">
+<div class="k">Release</div><h3>Free tau, unstable rails</h3>
+<p>With enough phosphates, tau falls off. Without it, microtubules become unstable, cargo deliveries stall, and the axon suffers.</p>
+<p>Meanwhile the freed tau builds up in the cytoplasm (the fluid inside the cell), where it's no longer kept apart by its job on the tracks.</p>
+</div></div>
+<div class="beat" data-scene="tau" data-mode="mt" data-set='{"phos":11,"seed":1}'><div class="card">
+<div class="k">Templated seeding</div><h3>A seed recruits free tau into its shape</h3>
+<p>Once a small filament exists (the pale "seed" above the tube), free tau molecules that touch its end snap into the same Alzheimer's fold and add on. Each new layer is a template for the next. When filaments break, there are more ends, so growth speeds up.</p>
+<p>Seeds can also be released at synapses and taken up by the next neuron, which is how tangles travel along connected circuits from region to region.</p>
+<div class="row"><label for="phos">Phosphates per tau <input id="phos" type="range" min="2" max="12" step="0.1" value="11"><output id="phoso">11</output></label></div>
+</div></div>
+<div class="beat" data-scene="tau" data-mode="drug" data-set='{"phos":11,"seed":1}'><div class="card">
+<div class="k">Where drugs act here</div><h3>Three ways to target tau</h3>
+<ul><li><b>Calm the kinases.</b> Drugs that block GSK-3β (tideglusib, and lithium, a decades-old mood medicine) failed or were inconclusive in trials so far.</li>
+<li><b>Make less tau.</b> An experimental drug called BIIB080 is an <span class="g" data-g="aso">antisense oligonucleotide</span>, a short strand that blocks the instructions for making tau. It lowered tau in an early trial and is now in a larger one.</li>
+<li><b>Catch tau seeds.</b> Antibodies against tau (yellow Y shapes) try to grab seeds traveling between cells. The first ones failed; newer ones that grab a different part of tau are in trials.</li></ul>
+<button class="more" data-notes="n-c6">Read the full notes</button>
+</div></div>
+<template id="n-c6">
+<h3>Tau, in detail</h3>
+<h4>The sticky segments</h4>
+<p>Two six-letter stretches drive tau clumping: <b>VQIINK</b> (residues 275–280, in repeat 2) and <b>VQIVYK</b> (306–311, in repeat 3). The letters are amino-acid codes: V valine, Q glutamine, I isoleucine, N asparagine, K lysine, Y tyrosine.</p>
+<h4>Why different diseases use different tau</h4>
+<p>Splicing (editing of tau's genetic instructions) either keeps or drops repeat 2, giving 4-repeat ("4R") or 3-repeat ("3R") tau. Each disease's filament core uses a particular set of repeats:</p>
+<div class="scroll"><table><thead><tr><th>Disease</th><th>Tau used</th><th>Why</th></tr></thead><tbody>
+<tr><td>Alzheimer's, PART</td><td>3R and 4R</td><td>The core (306–378) uses repeats 3 and 4, which every version has</td></tr>
+<tr><td>Chronic traumatic encephalopathy (repeated head injury)</td><td>3R and 4R</td><td>Similar to the Alzheimer's fold, with a different pocket holding an unknown molecule</td></tr>
+<tr><td>Pick's disease (a frontotemporal dementia)</td><td>3R only</td><td>Its core joins repeat 1 directly to repeat 3, which only happens when repeat 2 is missing</td></tr>
+<tr><td>Progressive supranuclear palsy, corticobasal degeneration, and others</td><td>4R only</td><td>Their cores include repeat 2</td></tr></tbody></table></div>
+<p><b>Progressive supranuclear palsy</b> causes falls, stiffness and trouble moving the eyes downward. <b>Corticobasal degeneration</b> causes one-sided stiffness and difficulty with learned movements.</p>
+<h4>How seeds get from cell to cell</h4>
+<p>Seeds are released at synapses, more so with activity. The receiving neuron takes them in with the help of surface molecules (the receptor LRP1 and sugar-coated proteins called heparan sulfate proteoglycans). The seed escapes into the cytoplasm and templates the new cell's tau. Injecting Alzheimer's brain extract into mice produces tangles that spread along connected circuits. Unlike true prions, it doesn't spread between people through ordinary contact.</p>
+<p>Whether phosphorylation directly causes clumping is debated: many phosphate sites lie outside the filament core, and phosphorylated tau alone clumps poorly in the lab. Its clearest role is freeing tau from microtubules.</p>
+<h4>Other track stabilizers</h4>
+<p>Tau isn't alone: other microtubule-associated proteins (MAP2 in dendrites, MAP1B, MAP6) and chemical changes to tubulin also stabilize tracks. Mice without tau are surprisingly normal. "Neurofibrillary tangle" just means a bundle of fibers inside a neuron.</p>
+<h4>About this scene</h4>
+<p>The microtubule is to scale: 13 strands, 8-nanometer tubulin pairs, the real spiral arrangement with its "seam". Tau's gripping part lies along one strand, as cryo-EM showed in 2018. The floating tail and charges are schematic. The growing filament uses the real Alzheimer's fold from PDB 5O3L.</p>
+</template>
+
+<!-- ================= CH7 ================= -->
+<section class="ttl" id="c7" data-ch="The link" data-scene="cell" data-mode="link" data-set='{"lk":"kinase"}'>
+<div class="k">Chapter 7 · back to the tissue</div><h2>How amyloid opens the door for tau</h2><p>Without amyloid, tau mostly stays in the memory gateway. With amyloid, it spreads across the cortex. Nobody yet knows exactly why; these are the leading ideas.</p></section>
+<div class="beat" data-scene="cell" data-mode="link" data-set='{"lk":"kinase"}'><div class="card">
+<div class="k">Idea 1</div><h3>Amyloid switches on tau's kinases</h3>
+<p>Amyloid-beta oligomers activate kinases inside neurons, including GSK-3β and another called Fyn. These add phosphates to tau (the glowing cell body), helping it detach.</p>
+<p>This is well shown in cells and mice. But drugs that block these kinases haven't helped patients, so how much it matters in people is uncertain.</p>
+</div></div>
+<div class="beat" data-scene="cell" data-mode="link" data-set='{"lk":"hyper"}'><div class="card">
+<div class="k">Idea 2</div><h3>Amyloid makes neurons overactive</h3>
+<p>Amyloid beta makes some neurons fire too much (the flashing axon). Neurons release more tau seeds when they're active (green dots crossing the synapse), so overactive circuits spread tau faster.</p>
+<p>People with MCI often show an overactive hippocampus, and some have silent seizure-like bursts. Small trials of a low-dose seizure drug (levetiracetam) have had mixed results.</p>
+</div></div>
+<div class="beat" data-scene="cell" data-mode="link" data-set='{"lk":"niche"}'><div class="card">
+<div class="k">Idea 3</div><h3>Damaged branches around plaques breed tau</h3>
+<p>Nerve branches that pass through a plaque swell up and are damaged (the green blobs around the plaque). Tau piles up and misfolds inside them, creating seeds that travel on to the next neuron.</p>
+<p>In mice, weakening microglia (by removing TREM2) makes this worse, suggesting microglia normally wall plaques off.</p>
+</div></div>
+<div class="beat" data-scene="cell" data-mode="link" data-set='{"lk":"micro"}'><div class="card">
+<div class="k">Idea 4</div><h3>Overactive immune cells</h3>
+<p>Microglia activated by plaques may pick up tau seeds and pass them on. They also respond to immune tags called <b>complement</b> (yellow dots on the synapse) that mark synapses for removal, pruning connections the brain still needs.</p>
+</div></div>
+<div class="beat" data-scene="cell" data-mode="link" data-set='{"lk":"compete"}'><div class="card">
+<div class="k">Idea 5 · new in 2026, not yet confirmed</div><h3>Competing for the tracks</h3>
+<p>One research group (University of California, Riverside) reported that amyloid beta can bind microtubules about as strongly as tau does, pushing tau off (red dots displacing green ones in the axon).</p>
+<p>It's only been shown in test-tube experiments by one lab. The big open question: does enough amyloid beta ever get inside neurons, where microtubules are?</p>
+<button class="more" data-notes="n-c7">Read the full notes</button>
+</div></div>
+<template id="n-c7">
+<h3>The amyloid–tau link, in detail</h3>
+<h4>Evidence that amyloid comes first</h4>
+<p>In people, more plaque predicts faster tau spread on PET scans. Clearing amyloid with the antibody drugs lecanemab or donanemab (Chapter 12) slowed tau buildup in some regions. Genetic forms of Alzheimer's all start with amyloid. And without amyloid (PART, Chapter 2), tau rarely leaves the memory gateway.</p>
+<h4>More 2026 findings</h4>
+<p>A group at Lund University found the reverse effect too: tau speeds up amyloid-beta clumping, depending on the filament's shape. A 2026 study in the journal Neuron found that toxic amyloid beta made mouse memory circuits more vulnerable to tau and brought tau damage on earlier.</p>
+<h4>Is amyloid beta binding microtubules plausible?</h4>
+<p>Hundreds of proteins, and drugs such as the cancer drug taxol, bind microtubules, many of them via tubulin's negative tails, so a shared binding area isn't strange. And the part of tau that grips microtubules is exactly the part that forms the filament core, so knocking tau off frees the part that clumps. Caveats: amyloid beta is sticky and binds many things in test tubes, and in the lab tau only partly displaced amyloid beta (and vice versa).</p>
+</template>
+
+<!-- ================= CH8 ================= -->
+<section class="ttl" id="c8" data-ch="Genes and resilience" data-scene="brain" data-mode="typical" data-set='{"bview":"lateral"}'>
+<div class="k">Chapter 8</div><h2>Brains full of plaque that stay sharp</h2><p>A quarter to a third of older people with normal memory have Alzheimer's-level plaques at autopsy. What protects them?</p></section>
+<div class="beat" data-scene="brain" data-mode="typical" data-set='{"bview":"lateral"}'><div class="card">
+<div class="k">A family in Colombia</div><h3>The largest family with inherited Alzheimer's</h3>
+<p>About 6,000 relatives in Antioquia, Colombia share a family tree in which many carry a mutation in <b>PSEN1</b>, the gene for presenilin (Chapter 4's γ-secretase). Carriers make extra Aβ42.</p>
+<p>Plaques appear in their 20s and 30s, tangles spread widely, and dementia typically begins in their late 40s. This brain shows that pattern: heavy plaques and tangles everywhere.</p>
+</div></div>
+<div class="beat" data-scene="brain" data-mode="christchurch" data-set='{"bview":"lateral"}'><div class="card">
+<div class="k">Resistance: APOE Christchurch</div><h3>Huge amyloid, little tau</h3>
+<p>One woman in the family carried the same mutation but stayed mentally sharp into her 70s, about three decades longer than expected.</p>
+<p>Her brain scans showed some of the heaviest amyloid ever recorded, yet tau stayed mostly in the memory gateway. She also carried two copies of a rare version of the <b>APOE</b> gene, named "Christchurch" after the New Zealand city where it was first found.</p>
+</div></div>
+<div class="beat" data-scene="brain" data-mode="colbos" data-set='{"bview":"ventral"}'><div class="card">
+<div class="k">Resistance: a reelin variant</div><h3>A memory gateway spared</h3>
+<p>In 2023 a man from the same family was found who also stayed well until his late 60s. He had heavy amyloid, but his entorhinal cortex, where tangles usually start, was largely free of tau.</p>
+<p>He carried a rare variant (called COLBOS) in a gene for <span class="g" data-g="reelin">reelin</span>, a signaling protein. Both cases point the same way: <b>if tau spread is held back, people are protected even with heavy amyloid.</b></p>
+</div></div>
+<div class="beat" data-scene="brain" data-mode="part" data-set='{"bview":"ventral"}'><div class="card">
+<div class="k">The opposite case</div><h3>Tau without amyloid</h3>
+<p>Many people over 80 have tangles in the memory gateway but no plaques (PART, from Chapter 2). Their tau stays put, and memory is usually only mildly affected.</p>
+<p>Together these cases suggest amyloid lets tau spread, and spreading tau causes the damage.</p>
+</div></div>
+<div class="beat" data-scene="brain" data-mode="typical" data-set='{"bview":"lateral"}'><div class="card">
+<div class="k">The main risk gene for common Alzheimer's</div><h3>APOE</h3>
+<p><b>APOE</b> makes apolipoprotein E, a protein that carries fats and cholesterol in the brain. Everyone has two copies, each one of three common versions: ε2, ε3 or ε4. Compared with two ε3 copies, the odds of late-onset Alzheimer's are roughly:</p>
+<div id="apoe"></div>
+<p>ε4 slows amyloid clearance, promotes clumping and amyloid in vessel walls, and increases inflammation.</p>
+<button class="more" data-notes="n-c8">Read the full notes</button>
+</div></div>
+<template id="n-c8">
+<h3>Genes and resilience, in detail</h3>
+<h4>How the protective variants might work</h4>
+<p>Many brain cells are coated with <b>heparan sulfate proteoglycans (HSPGs)</b>: proteins carrying long, negatively charged sugar chains. They help grab tau seeds and pull them into neurons.</p>
+<ul><li><b>APOE</b> binds HSPGs through a positively charged patch. The Christchurch change swaps one positive building block there (position 136), weakening that binding. The idea is that strong APOE–HSPG binding, especially by APOE4, promotes tau phosphorylation and spread.</li>
+<li><b>Reelin</b> binds the same receptors on neurons that APOE uses and sends a signal that calms GSK-3β, so tau gets fewer phosphates. The COLBOS variant appears to strengthen reelin's binding and signaling.</li></ul>
+<p>The two variants push HSPG binding in opposite directions but seem to end in the same place: less tau phosphorylation and spread. Drugs copying this effect are in development (Chapter 12).</p>
+<h4>APOE4 in more depth</h4>
+<p>The three APOE versions differ at just two building blocks (positions 112 and 158). About a quarter of people carry at least one ε4. In 2024 researchers proposed treating two copies of ε4 as a genetic form of Alzheimer's in its own right, since nearly everyone with two copies shows Alzheimer's brain changes by their mid-60s.</p>
+<h4>Cognitive reserve</h4>
+<p>More education, mentally demanding work and speaking two languages are linked to tolerating more brain damage before symptoms appear (though once decline starts, it can be faster). Resilient brains tend to keep their synapses, have fewer amyloid oligomers at synapses, and show less glial activation.</p>
+<p>"SuperAgers", people over 80 with the memory of 50-year-olds, include both kinds: some simply have few tangles, while others have pathology but unusually large, healthy neurons in the memory gateway.</p>
+<h4>Heritability</h4>
+<p>Late-onset Alzheimer's is about 60–80% heritable, spread across APOE and more than 75 other gene regions. Many act in microglia (TREM2 and others) or in the cell's internal recycling system.</p>
+</template>
+
+<!-- ================= CH9 ================= -->
+<section class="ttl" id="c9" data-ch="PET physics" data-scene="pet" data-mode="decay">
+<div class="k">Chapter 9 · from inside an atom to an 80 cm scanner</div><h2>Seeing molecules with antimatter</h2><p>A <span class="g" data-g="pet">PET scan</span> can show where plaques or tangles are in a living brain. It works by catching flashes of light from matter meeting antimatter.</p></section>
+<div class="beat" data-scene="pet" data-mode="decay"><div class="card">
+<div class="k">Step 1: a radioactive atom</div><h3>A proton turns into a neutron</h3>
+<p>A PET scan starts with an injection of a <b>tracer</b>: a molecule that sticks to the target (say, tangles), carrying a radioactive atom such as <b>fluorine-18</b>.</p>
+<p>Fluorine-18's center (nucleus) has 9 protons and 9 neutrons: one neutron too few to be stable. So one proton turns into a neutron, throwing out two particles: a <b class="pet">positron</b>, the antimatter twin of an electron, and a nearly massless <b>neutrino</b>, which escapes undetected. This is called β⁺ (beta-plus) decay.</p>
+</div></div>
+<div class="beat" data-scene="pet" data-mode="decay2"><div class="card">
+<div class="k">Step 2: the positron slows down</div><h3>Thousands of tiny collisions</h3>
+<p>The positron shoots off fast. Being charged, it tugs on electrons in nearby atoms as it passes, knocking some loose (blue sparks) and losing a little energy each time.</p>
+<p>After about 0.6 millimeters it has nearly stopped. That short trip is one reason PET images are slightly blurry: the signal comes from where the positron stops, not exactly where the tracer sits.</p>
+</div></div>
+<div class="beat" data-scene="pet" data-mode="annih"><div class="card">
+<div class="k">Step 3: annihilation</div><h3>Matter meets antimatter</h3>
+<p>The slowed positron meets an ordinary electron (blue). They briefly circle each other, then both vanish. Their mass turns entirely into energy (Einstein's E = mc²): two flashes of high-energy light called <b>gamma rays</b>.</p>
+<p>The two gamma rays fly off in almost exactly opposite directions, each carrying 511 keV of energy. That back-to-back pair is the key to the whole scanner.</p>
+</div></div>
+<div class="beat" data-scene="pet" data-mode="ring"><div class="card">
+<div class="k">Step 4: the scanner</div><h3>A ring of crystals draws lines</h3>
+<p>The scanner is a ring of dense crystals around the head. When a gamma ray hits a crystal, the crystal gives off a flash of visible light, which sensors record.</p>
+<p>If two crystals on opposite sides flash within a few billionths of a second, the scanner assumes they came from one annihilation, somewhere on the straight line between them (a <b>line of response</b>). One line doesn't say where on it; millions of crossing lines do.</p>
+</div></div>
+<div class="beat" data-scene="pet" data-mode="ring"><div class="card">
+<div class="k">Your turn</div><h3>Build an image from lines</h3>
+<p>Fire decays from a head where the tracer has collected in two memory regions and a ring of cortex. The picture on the right is built only from the lines.</p>
+<div class="row"><button id="fire1">Fire 1</button><button id="fire100">Fire 200</button><button id="auto" aria-pressed="false">Auto</button><button id="petreset">Reset</button></div>
+<div class="fig" style="min-height:0;aspect-ratio:2/1"><canvas id="recon" aria-label="Reconstructed image"></canvas></div>
+<p class="note" id="petstats">0 lines recorded</p>
+<p>Real scanners face errors. Toggle them:</p>
+<ul style="font-size:14.5px"><li><b>Scatter</b>: a gamma ray bounces off an atom, changes direction, and draws a wrong line (orange). <b>Randoms</b>: two unrelated gamma rays happen to arrive together (red).</li>
+<li><b>Energy window</b>: bounced gamma rays lose energy, so rejecting hits below about 435 keV removes most scatter.</li>
+<li><b>Time-of-flight</b>: the tiny difference in arrival times shows roughly where along the line the decay happened (within a few centimeters), sharpening the image.</li></ul>
+<div class="row"><button id="errs" aria-pressed="true">Scatter + randoms</button><button id="ewin" aria-pressed="false">Energy window</button><button id="tof" aria-pressed="false">Time-of-flight</button></div>
+</div></div>
+<div class="beat" data-scene="pet" data-mode="ring"><div class="card">
+<div class="k">Making the radioactive atoms</div><h3>A particle accelerator and a race against the clock</h3>
+<p>Fluorine-18 barely exists in nature, so it's made fresh in a <b>cyclotron</b>, a machine that whirls protons in a spiral until they're fast enough to smash into special water. When a proton hits oxygen-18, it knocks out a neutron, turning the oxygen into fluorine-18.</p>
+<div class="fig" style="min-height:140px"><svg id="cyc" role="img" aria-label="Cyclotron diagram"></svg></div>
+<p>Radioactive atoms decay at a fixed rate. The <b>half-life</b> is how long it takes for half to decay. See how much is left by the time a dose reaches the patient:</p>
+<div class="row"><label for="iso">Isotope <select id="iso"><option value="109.8">Fluorine-18 (110 min)</option><option value="20.4">Carbon-11 (20 min)</option><option value="67.7">Gallium-68 (68 min)</option><option value="9.97">Nitrogen-13 (10 min)</option><option value="2.04">Oxygen-15 (2 min)</option></select></label><label for="trip">Making + transport <input id="trip" type="range" min="0" max="240" step="5" value="90"><output id="tripo">90 min</output></label></div>
+<div class="fig" style="min-height:140px"><svg id="hlsvg" role="img" aria-label="Decay curve"></svg></div>
+<p id="hltext"></p>
+<button class="more" data-notes="n-c9">Read the full notes</button>
+</div></div>
+<template id="n-c9">
+<h3>PET physics, in detail</h3>
+<h4>Kinds of beta decay</h4>
+<p>β⁻ decay turns a neutron into a proton and emits an electron and an antineutrino. β⁺ decay (used in PET) turns a proton into a neutron and emits a positron and a neutrino. In electron capture, the nucleus absorbs one of its own inner electrons, with the same net change as β⁺. About 97% of fluorine-18 decays are β⁺; the rest are electron capture.</p>
+<h4>Why gamma rays get out of the head</h4>
+<p>At 511 keV, gamma rays have a wavelength of about 2.4 trillionths of a meter and interact only weakly with the light atoms in tissue. Still, many bounce: only about 15–20% of pairs leave a head with neither ray scattered (about 5% for the chest). Radio waves also pass through the body, for a different reason: their energy is far too low to disturb electrons, and their waves are much bigger than cells.</p>
+<h4>The crystals</h4>
+<p>Scanner crystals are made of dense materials such as LSO or LYSO (lutetium-based) or BGO (bismuth germanate), which stop gamma rays well and flash quickly. Time-of-flight works out the position along the line as half the arrival-time difference times the speed of light: 300 trillionths of a second gives about 4.5 cm.</p>
+<h4>Making and shipping tracers</h4>
+<p>The fluorine-18 is captured from the water and chemically attached to the tracer molecule by automated machines inside lead-shielded boxes ("hot cells"), then purified, quality-tested and driven to hospitals. Each dose is calibrated for a set injection time, so scans are booked around deliveries. Carbon-11, with a 20-minute half-life, needs a cyclotron in the same building. US suppliers include Siemens Healthineers' PETNET, Cardinal Health, SOFIE (being bought by GE HealthCare, announced October 2026) and university cyclotrons.</p>
+<h4>Where natural radioactive atoms come from</h4>
+<p>Some, like uranium-238 and potassium-40, are left over from the exploding stars that made Earth's material and decay over billions of years. Others, like radon, are made constantly as those decay. Others, like carbon-14, are made constantly by cosmic rays hitting the atmosphere. Medical isotopes such as fluorine-18 are made by machines; natural fluorine is all stable fluorine-19.</p>
+<p><b>Carbon dating</b> works because living things keep exchanging carbon with the air, so they match its steady level of carbon-14. After death no new carbon-14 comes in, and it halves every 5,730 years. Lakes fed by groundwater that ran through ancient limestone get carbon with no carbon-14, so freshly caught fish can date hundreds of years "old".</p>
+</template>
+
+<!-- ================= CH10 ================= -->
+<section class="ttl" id="c10" data-ch="Tracers" data-scene="fold" data-mode="tracer" data-set='{"dock":0,"offt":0}'>
+<div class="k">Chapter 10 · from 1 nanometer to the whole head</div><h2>A molecule that reads a shape</h2><p>Tracers find tangles because the tangle's stacked layers form a long groove that normal tau doesn't have.</p></section>
+<div class="beat" data-scene="fold" data-mode="tracer" data-set='{"dock":1,"offt":0}'><div class="card">
+<div class="k">How a tau tracer sticks</div><h3>About one tracer per layer</h3>
+<p>Back to the real tau filament from Chapter 5. Tracer molecules (amber) are small and flat. Because every layer of the filament is identical, the stack forms a long, regular groove, and tracer molecules slot in along it, roughly one per layer.</p>
+<p>Healthy tau is floppy and has no groove, so the tracer finds nothing to hold. That's why a tau PET scan shows tangles but not normal tau. Tracer that doesn't stick is washed out of the brain before the scan is taken.</p>
+<p class="note">The exact binding spot shown is a simplification.</p>
+</div></div>
+<div class="beat" data-scene="fold" data-mode="tracer" data-set='{"dock":1,"offt":1}'><div class="card">
+<div class="k">Imperfections</div><h3>Not everything that lights up is tau</h3>
+<p>Tracers also stick to some things that aren't tangles ("off-target binding"), such as the dark pigment neuromelanin (brown blob), a fluid-producing structure called the choroid plexus, and some deep brain areas. Readers learn to ignore these spots.</p>
+<div class="scroll"><table><thead><tr><th>Tracer</th><th>Detects</th><th>Status (US)</th></tr></thead><tbody>
+<tr><td>PiB ("Pittsburgh compound B")</td><td>Amyloid</td><td>Research standard since 2002</td></tr>
+<tr><td>Florbetapir, flutemetamol, florbetaben</td><td>Amyloid</td><td>Approved from 2012</td></tr>
+<tr><td>Flortaucipir (brand Tauvid)</td><td>Alzheimer's tau</td><td>Approved 2020</td></tr>
+<tr><td>Florquinitau (brand Tauklarify)</td><td>Alzheimer's tau</td><td>Approved Aug 2026</td></tr>
+<tr><td>PI-2620</td><td>Tau, several diseases</td><td>In final-stage trials</td></tr>
+<tr><td>FDG</td><td>Brain energy use</td><td>Approved; shows underactive regions</td></tr></tbody></table></div>
+</div></div>
+<div class="beat" data-scene="brain" data-mode="pet" data-set='{"bview":"lateral","ctr":30}'><div class="card">
+<div class="k">From scan to number</div><h3>Turning glow into a score</h3>
+<p>A PET image like this (bright = more tracer) is turned into numbers so people and studies can be compared.</p>
+<p><b>SUVR</b> (standardized uptake value ratio): the average glow in a region of interest divided by the glow in a region that never has tangles, here the cerebellum. 1.0 means no tangles; higher means more.</p>
+<p>Each tracer gives different SUVR numbers for the same brain, so researchers built a common scale, <b>CenTauR</b>: 0 is a typical healthy person, 100 a typical person with Alzheimer's.</p>
+<div class="row"><label for="tracer">Tracer <select id="tracer"><option value="ftp">Flortaucipir</option><option value="mk">Florquinitau (MK-6240)</option><option value="pi">PI-2620</option><option value="ro">RO948</option></select></label><label for="suvr">SUVR <input id="suvr" type="range" min="0.9" max="3.6" step="0.01" value="1.35"><output id="suvro">1.35</output></label></div>
+<div class="fig" style="min-height:90px"><svg id="ctrsvg" role="img" aria-label="CenTauR scale"></svg></div>
+<p id="ctrtext"></p><p class="note">The conversion numbers here are simplified stand-ins, not the published equations. The 17.9 cut-off is from Moscoso Rial et al., 2026.</p>
+<button class="more" data-notes="n-c10">Read the full notes</button>
+</div></div>
+<template id="n-c10">
+<h3>From scan to number, in detail</h3>
+<h4>The processing pipeline</h4>
+<ol><li><b>An MRI scan</b> gives the anatomy. A "T1-weighted" MRI shows white matter bright, grey matter darker and fluid dark, which makes it easy to outline brain regions.</li>
+<li><b>Standard space.</b> Each brain is warped to fit a standard template, <span class="g" data-g="mni">MNI space</span>, so the same region outlines can be used for everyone. (The brain on this page lives in MNI space.)</li>
+<li><b>Tissue sorting.</b> Software (SPM12) separates grey matter, white matter and fluid, here using a template built from older adults' brains (MCALT, the Mayo Clinic Adult Lifespan Template), since aging brains shrink.</li>
+<li><b>Lining up.</b> The PET scan is aligned to the person's MRI, and the average glow is measured in each region.</li>
+<li><b>SUVR</b> divides by the reference region, cancelling out the injected dose, body size and scanner differences.</li></ol>
+<h4>Cut-offs and common scales</h4>
+<p>A <b>cut-off</b> turns a number into "positive" or "negative". Cut-offs come from comparing with young healthy people, autopsy findings, statistical models, or what best predicts decline.</p>
+<p><b>Centiloid</b> does for amyloid what CenTauR does for tau: 0 is the average young healthy person, 100 is typical mild Alzheimer's, and every amyloid tracer is calibrated to PiB. Amyloid positivity starts around 20–30 Centiloids.</p>
+<p><b>CenTauR</b>: 0 is defined from cognitively healthy people with no amyloid and no tau; 100 from people under 75 with mild Alzheimer's dementia and clear amyloid and tau.</p>
+<h4>How tracers are put on one scale (the "joint propagation model")</h4>
+<p>The model assumes each person has one true tau level, and each tracer reports it with its own slope and offset plus some noise: SUVR = a × (true tau) + b + noise. It uses 116 people scanned with two different tracers (so the same brain links the tracers), 77 repeat scans (to measure noise), and the anchor groups (to set 0 and 100), and fits everything at once.</p>
+<p>Results (2026): five tracers and five standard brain regions. A cut-off of 17.9 in the temporal lobe matched expert visual reads very well. In 1,968 matched people, the share called tau-positive differed by under 4 percentage points between tracers in most groups. The code is public (github.com/larslau/JPM).</p>
+<h4>CT scans</h4>
+<p>A CT scan (also called a CAT scan) spins an X-ray source and detectors around the body and rebuilds a density map: air, water and bone look different. Many PET scanners include a CT on the same bed so the two images line up automatically; the CT also corrects for gamma rays absorbed by the body.</p>
+</template>
+
+<!-- ================= CH11 ================= -->
+<section class="ttl" id="c11" data-ch="Research data" data-scene="brain" data-mode="pet" data-set='{"ctr":30,"bview":"lateral"}'>
+<div class="k">Chapter 11</div><h2>What thousands of scans can answer</h2><p>When scans from many people are shared and put on common scales, they can answer questions no single scan can.</p></section>
+<div class="beat" data-scene="brain" data-mode="pet" data-set='{"bview":"lateral"}'><div class="card">
+<div class="k">One person among thousands</div><h3>Slide through tau levels</h3>
+<p>The brain shows a tau PET pattern at the chosen CenTauR score. Watch tau spread outward from the memory regions as the score rises.</p>
+<div class="row"><label for="ctr">Tau score (CenTauR) <input id="ctr" type="range" min="0" max="110" step="1" value="30"><output id="ctro">30</output></label></div>
+<p>Large shared studies use scans like this to answer questions such as:</p>
+<ul><li><b>Who will decline soon?</b> Tau PET is the best imaging predictor of memory decline over the next few years.</li>
+<li><b>Does everyone spread tau the same way?</b> No: there seem to be about four common spreading patterns.</li>
+<li><b>What speeds it up?</b> Candidates include APOE4, sex (women tend to have more tau at the same amyloid level) and blood-vessel disease.</li></ul>
+</div></div>
+<div class="beat" data-scene="brain" data-mode="pet" data-set='{"bview":"top"}'><div class="card">
+<div class="k">Designing a study</div><h3>Does APOE4 make tau spread faster than amyloid alone would explain?</h3>
+<p>People with APOE4 build up amyloid earlier and more heavily, and more amyloid means more tau. So if APOE4 carriers have more tau, is that <i>only</i> because of their extra amyloid, or does APOE4 also push tau along directly?</p>
+<p>To find out, compare carriers and non-carriers who have the <b>same amount of amyloid</b>. In the simulated data below, each dot is a person. Slide the effect: if APOE4 acts only through amyloid, the two lines overlap; if it also acts directly, the red line climbs more steeply.</p>
+<div class="row"><label for="eff">Simulated extra APOE4 effect <input id="eff" type="range" min="0" max="1" step="0.05" value="0.5"><output id="effo">0.50</output></label></div>
+<div class="fig" style="min-height:200px"><svg id="simsvg" role="img" aria-label="Simulated amyloid versus tau by APOE4 status"></svg></div>
+<p class="note">Simulated data. A real analysis would use regression with an "APOE4 × amyloid" term, repeat scans to measure rates of change, and account for how many years each person has had amyloid.</p>
+<button class="more" data-notes="n-c11">Read the full notes</button>
+</div></div>
+<template id="n-c11">
+<h3>Research datasets, in detail</h3>
+<div class="scroll"><table><thead><tr><th>Dataset</th><th>What it is</th></tr></thead><tbody>
+<tr><td>ADNI</td><td>The Alzheimer's Disease Neuroimaging Initiative, running since 2004: repeated MRI and PET scans, fluid samples and memory tests in thousands of volunteers. The reference most other studies line up with.</td></tr>
+<tr><td>SCAN (NACC)</td><td>A US National Institute on Aging project that standardizes PET and MRI scans across Alzheimer's research centers and shares them with researchers. 2026 studies using it include APOE and amyloid–tau in healthy older adults, hippocampal asymmetry, machine-learning tau prediction, and checks of the CenTauR scale.</td></tr>
+<tr><td>CLARiTI</td><td>An imaging study across the same centers that doesn't require MRI, which prompted a new way to process amyloid PET without one (2026).</td></tr>
+<tr><td>Clarity AD</td><td>The large trial of lecanemab: 1,795 people. A sub-study of 257 people with repeat tau PET scans showed slower tau buildup in the temporal lobe with treatment.</td></tr></tbody></table></div>
+<h4>Predicting tau without a tau scan</h4>
+<p>Tau PET is expensive. Lin, Fang and colleagues trained computer models on cheaper data (MRI region sizes, amyloid PET and memory scores) from people with amyloid. In their 2025 preprint the best model sorted people correctly about 90% of the time, but missed about 1 in 5 who had tau. Much of its signal is probably brain shrinkage caused by tau, so it predicts well without explaining why.</p>
+<h4>Why not just divide tau by amyloid?</h4>
+<p>Tau stays near zero until amyloid is well established, then rises steeply, so a simple ratio misleads. Regression models with an interaction term, repeated scans and estimates of "years since amyloid began" handle this better.</p>
+</template>
+
+<!-- ================= CH12 ================= -->
+<section class="ttl" id="c12" data-ch="Treatments" data-scene="cell" data-mode="tx" data-set='{"tx":"lec"}'>
+<div class="k">Chapter 12</div><h2>Where treatments act</h2><p>Each drug, shown at its target in the tissue from Chapter 3. Many are <span class="g" data-g="antibody">antibodies</span>: lab-made immune proteins (drawn as yellow Y shapes) that latch onto one specific target.</p></section>
+<div class="beat" data-scene="cell" data-mode="tx" data-set='{"tx":"lec"}'><div class="card">
+<div class="k">Approved in 2023</div><h3>Lecanemab grabs protofibrils</h3>
+<p><b>Lecanemab</b> (brand Leqembi) is an antibody given by IV drip every two weeks. It latches onto the free-floating protofibrils from Chapter 4 (red strands) and tags them for microglia to swallow.</p>
+<p>In its main trial, people with MCI or mild Alzheimer's declined about 27% more slowly over 18 months than those on placebo. It slows the disease; it doesn't stop or reverse it.</p>
+</div></div>
+<div class="beat" data-scene="cell" data-mode="tx" data-set='{"tx":"don"}'><div class="card">
+<div class="k">Approved in 2024</div><h3>Donanemab clears plaques</h3>
+<p><b>Donanemab</b> (brand Kisunla) targets a chemically altered form of amyloid beta found almost only inside established plaques. Antibodies coat the plaque, microglia recognize the antibodies' tails and engulf it, and the plaque shrinks.</p>
+<p>It's given monthly and can be stopped once scans show the plaques are cleared. Only about 0.1–0.2% of the infused antibody actually crosses into the brain.</p>
+</div></div>
+<div class="beat" data-scene="cell" data-mode="tx" data-set='{"tx":"aria"}'><div class="card">
+<div class="k">The main risk</div><h3>ARIA: leaky vessel walls</h3>
+<p>Remember the amyloid stuck in vessel walls (the red rings)? The antibodies attack it too. The inflamed walls can leak fluid (blue) or tiny amounts of blood (dark red). On MRI scans this is called <span class="g" data-g="aria">ARIA</span>.</p>
+<p>Most cases cause no symptoms and are found on routine MRIs; occasionally ARIA causes headache, confusion or seizures, and rarely death. It's most common in people with two copies of APOE4 (about a third to 40% in trials, versus 12–24% overall), which is why genetic testing comes before treatment.</p>
+</div></div>
+<div class="beat" data-scene="cell" data-mode="tx" data-set='{"tx":"tau"}'><div class="card">
+<div class="k">In trials</div><h3>Catching tau seeds between neurons</h3>
+<p>Antibodies against tau try to grab tau seeds in the gap between cells, before the next neuron takes them in. Some seeds are caught; some still get through.</p>
+<p>The first such antibodies failed, possibly because they grabbed the wrong end of tau. Newer ones that grab tau's middle section are being tested.</p>
+</div></div>
+<div class="beat" data-scene="cell" data-mode="tx" data-set='{"tx":"aso"}'><div class="card">
+<div class="k">In trials</div><h3>Making less tau to begin with</h3>
+<p>Cells build proteins from instructions copied out of DNA onto molecules called <b>messenger RNA</b> (pink strands in the cell body).</p>
+<p><b>BIIB080</b> is an antisense drug: a short, custom-made strand that sticks to tau's messenger RNA (purple dots) so it gets destroyed. Less tau gets made, leaving less to tangle. It lowered tau in an early trial and is being tested further.</p>
+</div></div>
+<div class="beat" data-scene="cell" data-mode="tx" data-set='{"tx":"gsk"}'><div class="card">
+<div class="k">Mixed results</div><h3>Calming the kinases</h3>
+<p>Blocking GSK-3β, a kinase that adds phosphates to tau, should keep tau on its tracks. In this view, tau in the cell body shifts from phosphate-heavy (pink) to normal (green) as lithium (white dots) dampens the kinase.</p>
+<p>The drug tideglusib failed. Lithium, an old mood medicine, showed hints of slowing memory decline in a small 2026 pilot study but missed its main goals. Larger trials are needed.</p>
+</div></div>
+<div class="beat" data-scene="cell" data-mode="tx" data-set='{"tx":"apoe"}'><div class="card">
+<div class="k">Early research</div><h3>Copying the Christchurch protection</h3>
+<p>Remember the woman protected by APOE Christchurch (Chapter 8)? Her APOE binds weakly to sugar chains on nerve cells (heparan sulfate, the light-blue sprigs).</p>
+<p>An antibody called <b>7C11</b> mimics that by blocking APOE (blue balls) from docking, and it reduced abnormal tau in mice. A separate gene therapy, <b>LX1001</b>, gives the protective ε2 version of APOE to people with two copies of ε4; it's in early trials.</p>
+</div></div>
+<div class="beat" data-scene="cell" data-mode="tx" data-set='{"tx":"ache"}'><div class="card">
+<div class="k">Symptom relief since the 1990s</div><h3>Boosting the signal at the synapse</h3>
+<p>Some memory synapses use a messenger called <b>acetylcholine</b> (yellow dots crossing the gap). An enzyme called cholinesterase (orange) quickly breaks it down to end each signal. The view switches between normal and with an inhibitor.</p>
+<p><b>Cholinesterase inhibitors</b> (donepezil, rivastigmine, galantamine) slow that enzyme, so the weakened signal lasts longer. <b>Memantine</b> works differently, calming overactive glutamate receptors. These ease symptoms for a while but don't slow the disease.</p>
+</div></div>
+<div class="beat" data-scene="cell" data-mode="tx" data-set='{"tx":"map"}'><div class="card">
+<div class="k">The whole picture</div><h3>Every strategy and its target</h3>
+<p>The scene labels each drug at its site. The map shows the chain of events from Chapter 4 to symptoms, with each strategy pinned to the step it targets. Tap a dot for details.</p>
+<div class="fig" style="min-height:330px"><svg id="mapsvg" role="img" aria-label="Pathway map with treatments"></svg></div><p id="maptext" class="note"></p>
+<button class="more" data-notes="n-c12">Read the full notes and history</button>
+</div></div>
+<template id="n-c12">
+<h3>Treatments and history</h3>
+<h4>How the two approved antibodies came about</h4>
+<p><b>Lecanemab.</b> The Arctic mutation (Chapter 4) pointed to protofibrils as a culprit. Lars Lannfelt's group in Uppsala, Sweden, made a mouse antibody against them; the company BioArctic adapted it for humans and licensed it to Eisai in 2007, later partnering with Biogen. US approval: accelerated in January 2023, full in July 2023.</p>
+<p><b>Donanemab.</b> Eli Lilly targeted pyroglutamate amyloid beta, a form missing its first two building blocks with the third closed into a ring, found almost only in established plaques. Trials in 2021 and 2023 found about 35% slower decline in people with low-to-medium tau. US approval July 2024; EU July 2025.</p>
+<h4>What came before</h4>
+<p>Earlier antibodies failed: solanezumab grabbed single amyloid-beta molecules rather than clumps, and gantenerumab cleared too little plaque. Aducanumab won a contested accelerated approval in 2021 and was discontinued in 2024. Other failures include a PP2A booster (sodium selenate), a tau-clumping blocker (LMTM), and semaglutide, the diabetes and weight-loss drug, whose Alzheimer's trials ended in 2025 without benefit.</p>
+<h4>What's next</h4>
+<p>Prevention trials (AHEAD 3-45 with lecanemab, TRAILBLAZER-ALZ 3 with donanemab) are treating people with amyloid but no symptoms. Blood tests for p-tau217 now detect amyloid far more cheaply than PET; the first US-cleared test arrived in 2025.</p>
+<h4>ARIA, in detail</h4>
+<p>ARIA stands for amyloid-related imaging abnormalities. ARIA-E (edema) is fluid leaking into brain tissue; ARIA-H (hemosiderin) is tiny bleeds that leave iron deposits. Tau isn't involved. People with APOE4 have more vessel-wall amyloid and more fragile vessels.</p>
+<h4>Timeline</h4>
+<div id="timeline"></div>
+<h4>Could anti-tau drugs work even if amyloid stays?</h4>
+<p>The Christchurch case suggests yes in principle: heavy amyloid, little tau spread, decades of protection. But her protection lasted her whole life. Once tau has spread widely, neurons are already lost, so anti-tau drugs will probably also need to start early.</p>
+</template>
+
+<!-- ================= END ================= -->
+<section class="ttl" id="c13" data-ch="Sources" data-scene="brain" data-mode="both" data-set='{"bview":"lateral"}'>
+<div class="k">End</div><h2>Sources</h2></section>
+<div class="beat" data-scene="brain" data-mode="both" data-set='{"bview":"lateral"}'><div class="card">
+<h3>Data and further reading</h3>
+<ul style="font-size:14px">
+<li>Brain: Conte69 surface (Van Essen et al., Cerebral Cortex 2012) and maps from <a href="https://brainspace.readthedocs.io/">BrainSpace</a> (Vos de Wael et al., Commun Biol 2020); Mesulam's cortex classes; network gradient (Margulies et al., PNAS 2016).</li>
+<li>Tau filament: <a href="https://www.rcsb.org/structure/5O3L">PDB 5O3L</a>, Fitzpatrick et al., <a href="https://doi.org/10.1038/nature23002">Nature 2017</a>. Explore it in 3D at that link.</li>
+<li>Amyloid-beta filament: <a href="https://www.rcsb.org/structure/7Q4B">PDB 7Q4B</a>, Yang et al., Science 2022.</li>
+<li>Tau folds by disease: Shi et al., <a href="https://doi.org/10.1038/s41586-021-03911-7">Nature 2021</a>.</li>
+<li>Lecanemab (Clarity AD): <a href="https://doi.org/10.1056/NEJMoa2212948">NEJM 2023</a>. Donanemab (TRAILBLAZER-ALZ 2): <a href="https://doi.org/10.1001/jama.2023.13239">JAMA 2023</a>.</li>
+<li>APOE Christchurch: <a href="https://doi.org/10.1038/s41591-019-0611-3">Nat Med 2019</a>. RELN-COLBOS: Nat Med 2023. 7C11: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10916992">Alzheimer's &amp; Dementia 2024</a>.</li>
+<li>Revised diagnostic criteria: <a href="https://doi.org/10.1002/alz.13859">Jack et al. 2024</a>. CenTauR: <a href="https://doi.org/10.1002/alz.13908">Leuzy et al. 2024</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13722786">Moscoso Rial et al. 2026</a>.</li>
+<li>Amyloid beta and microtubules: <a href="https://www.eurekalert.org/news-releases/1119812">PNAS Nexus 2026</a>. Tauklarify approval: <a href="https://www.drugs.com/history/tauklarify.html">Drugs.com</a>. <a href="https://scan.naccdata.org/">SCAN</a>.</li>
+</ul>
+<p class="note">An educational explainer, not medical advice. Facts checked through December 2026. Music is generated live in your browser.</p>
+</div></div>
+<div class="end"></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script src="/vibecoding/alzheimers/core.js"></script>
+<script src="/vibecoding/alzheimers/widgets.js"></script>
+<script src="/vibecoding/alzheimers/scenes.js"></script>
+</body>
+</html>

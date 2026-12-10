@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Momentum</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body {
+            background-image: url('/blog/blog_assets/common/paper_bg2.jpeg');
+        }
+
+        .post-list {
+            list-style-position: outside;
+            padding-left: 1.4rem;
+            margin-left: 0;
+        }
+
+        .post-list li {
+            margin-bottom: 0.75rem;
+        }
+
+        .post-list li::marker {
+            font-size: 1.25em;
+            color: #333;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 0;
+            width: 80%;
+            height: 60px;
+            /* Set the fixed height of the footer here */
+            /* background-color: #f5f5f5; */
+        }
+
+        .row {
+            height: 100%;
+            justify-content: left;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        a {
+            text-decoration: none;
+            font-family:Candara, Verdana, sans-serif;
+        }
+        p, li {
+            font-family:Candara, Verdana, sans-serif;
+        }
+
+        .screenshots {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            overflow-x: auto;
+            margin-bottom: 2rem;
+        }
+        .screenshots img {
+            flex: 1;
+            min-width: 200px;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row fs-4 fw-bold" style="margin-top: 2%">
+            <p>Momentum workout app</p>
+        </div>
+        <div class="row fs-5">
+            <p>When exercising, I like to set a timer for each exercise so that I remain motivated, know how long the workout will take, and can see my progress within it.
+                However, it's infeasible to set timers every thirty seconds or minute, so I made this app, Momentum, to control those timers automatically. I also wanted
+                certain playlists to start automatically for each workout, which the app includes (this does mean that Spotify Premium is required to use it) and a calendar 
+                feature to track exercise over time.
+            </p>
+            <p>
+                The app starts with the "workout builder" feature. You add a list of exercises and specify time allotted for each (as well as time between them, number of sets
+                and rest between sets) and choose a playlist from your Spotify account for the workout. Once you've done that, you can run any of the workouts you've built from 
+                the home screen.
+            </p>
+            <p>
+                There are a few other features: workouts are automatically logged to a calendar, you can set a weekly goal, skip exercises/pause the workout, use voice commands, 
+                and change the color theme. Details are in the About screen.
+            </p>
+            <p>
+                Download for Android here.
+            </p>
+            <div class="screenshots">
+                <img src="/vibecoding/momentum/images/ss1.jpg">
+                <img src="/vibecoding/momentum/images/ss2.jpg">
+                <img src="/vibecoding/momentum/images/ss3.jpg">
+                <img src="/vibecoding/momentum/images/ss4.jpg">
+            </div>
+        </div>
+    </div>
+	<!-- Bootstrap JS import -->
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</body>
+</html>

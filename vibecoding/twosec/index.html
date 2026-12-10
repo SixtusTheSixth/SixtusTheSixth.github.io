@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>TwoSec</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body {
+            background-image: url('/blog/blog_assets/common/paper_bg2.jpeg');
+        }
+
+        .post-list {
+            list-style-position: outside;
+            padding-left: 2rem;
+            margin-left: 0;
+        }
+
+        .post-list li {
+            margin-bottom: 0.75rem;
+        }
+
+        .post-list li::marker {
+            font-size: 1.25em;
+            color: #333;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 0;
+            width: 80%;
+            height: 60px;
+            /* Set the fixed height of the footer here */
+            /* background-color: #f5f5f5; */
+        }
+
+        .row {
+            height: 100%;
+            justify-content: left;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        a {
+            text-decoration: none;
+            font-family:Candara, Verdana, sans-serif;
+        }
+        p, li {
+            font-family:Candara, Verdana, sans-serif;
+        }
+        .screenshots {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            overflow-x: auto;
+            margin-bottom: 2rem;
+        }
+        .screenshots img {
+            flex: 1;
+            min-width: 200px;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row fs-4 fw-bold" style="margin-top: 2%">
+            <p>TwoSec doomscroll blocker</p>
+        </div>
+        <div class="row fs-5">
+            <p>The 'wait 10 seconds and confirm you want to open' model for ensuring intentional use of apps prone to doomscrolling (Instagram, TikTok, Youtube, etc) has 
+                helped me greatly. The app I was using to enforce this, however, only allowed one target app in the free version, so I made this&mdash;simply, you can select any
+                apps you have installed within TwoSec, and when you open any of them, a screen will pop up first asking you to wait 10 seconds and then confirm that you want to open 
+                it. 
+            </p>
+            <p>
+                This has worked well for me, as I sometimes have legitimate uses for Instagram and YouTube, so uninstalling them can be very annoying, and since TwoSec also makes you 
+                wait 10 seconds and confirm to remove an app from the list, that's often even slower than re-installing an app. Additionally, you can exit the app for up to 60 
+                seconds and come back without the pop-up blocking you (e.g. to respond to a notification).
+            </p>
+            <p>
+                Download for Android here.
+            </p>
+            <div class="screenshots">
+                <img src="/vibecoding/twosec/images/ts1.jpg">
+                <img src="/vibecoding/twosec/images/ts2.jpg">
+                <img src="/vibecoding/twosec/images/ts3.jpg">
+                <img>
+            </div>
+        </div>
+    </div>
+	<!-- Bootstrap JS import -->
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</body>
+</html>
